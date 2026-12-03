@@ -301,6 +301,8 @@ tbody td.num{text-align:right;font-family:var(--font-mono);font-size:13px}
 .szpick button[aria-pressed="true"]{border-color:var(--purple);box-shadow:inset 0 0 0 1px var(--purple)}
 .szpick button[disabled]{opacity:.35;cursor:not-allowed}
 .pick .ithumb.sm{width:44px;height:44px}
+#signin{display:none}body.sb.ro #signin{display:inline-flex}#overflow li.so{display:none}body.sb.authed #overflow li.so{display:block}
+.login label{display:block;font-size:13px;color:var(--ink2,#5b5763);margin:14px 0 6px}.login input{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #D9D6DE;border-radius:10px;font:inherit;font-size:15px}.login .err{color:#B42318;font-size:13px;margin-top:12px;min-height:1em}
 body.ro #takeout,body.ro #overflow [data-act="add"],body.ro #overflow [data-act="import"],body.ro #nav [data-view="count"]{display:none}
 /* ---------- toast ---------- */
 #toasts{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:8px;align-items:center}
@@ -497,6 +499,7 @@ body.ro #takeout,body.ro #overflow [data-act="add"],body.ro #overflow [data-act=
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8E8A94" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></svg>
     <input id="gs" type="search" placeholder="Search items" autocomplete="off">
   </div>
+  <button class="btn-quiet" id="signin">Sign in to edit</button>
   <button class="btn-primary" id="takeout">Take out</button>
   <div id="overflow">
     <button aria-label="More" id="ovbtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
@@ -506,6 +509,7 @@ body.ro #takeout,body.ro #overflow [data-act="add"],body.ro #overflow [data-act=
       <li><button data-act="export">Export</button></li>
       <li><button data-act="labels">Shelf labels</button></li>
       <li><button data-act="usage">Usage by purpose</button></li>
+      <li class="so"><button data-act="signout">Sign out</button></li>
     </menu>
   </div>
 </header>
@@ -617,9 +621,84 @@ async function use(name){
 const DOC={rooms:"config/rooms",cats:"config/categories",items:"catalog/items",stock:"state/stock"};
 let loadTimer=null;
 
+/* ---------- Supabase (the public website) ---------- */
+const SB_URL="https://jqquksrwtvdagvfkmmin.supabase.co";
+const SB_KEY="sb_publishable_WNclc2zlzlLQojWuT4igsw_OUcxS4TL";
+function loadScript(src){return new Promise((ok,bad)=>{const t=document.createElement("script");t.src=src;t.onload=ok;t.onerror=bad;document.head.append(t)})}
+let chanN=0;
+function sbDb(sb){
+  const listen=(table,filter,fn)=>{let t=null;const run=()=>{clearTimeout(t);t=setTimeout(fn,150)};
+    sb.channel("nuq"+(chanN++)).on("postgres_changes",{event:"*",schema:"public",table,...(filter?{filter}:{})},run).subscribe()};
+  const doc=path=>{const ref={
+    async get(){const{data,error}=await sb.from("docs").select("data").eq("path",path).maybeSingle();if(error)throw error;
+      return{exists:!!data,data:()=>data?data.data:undefined}},
+    async set(obj){const{error}=await sb.from("docs").upsert({path,data:obj,updated_at:new Date().toISOString()});if(error)throw error},
+    onSnapshot(cb,err){listen("docs","path=eq."+path,()=>ref.get().then(cb,err||(()=>{})))}};return ref};
+  const collection=()=>{const q={dir:"asc",lim:1000};const api={
+    orderBy(f,d){q.dir=d||"asc";return api}, limit(n){q.lim=n;return api},
+    async get(){const{data,error}=await sb.from("ledger").select("id,data").order("seq",{ascending:q.dir!=="desc"}).limit(q.lim);
+      if(error)throw error;return{docs:(data||[]).map(x=>({id:String(x.id),data:()=>x.data}))}},
+    async add(m){const{data,error}=await sb.from("ledger").insert({seq:m.seq,data:m}).select("id").single();if(error)throw error;return{id:String(data.id)}},
+    onSnapshot(cb,err){listen("ledger",null,()=>api.get().then(cb,err||(()=>{})))}};return api};
+  return{doc,collection};
+}
+async function connectSupabase(){
+  if(!window.supabase)await loadScript("vendor/supabase.js");
+  const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+  const{data:{session}}=await sb.auth.getSession();
+  S.sb=sb;S.session=session;
+  sb.auth.onAuthStateChange((ev,ses)=>{const was=!!S.session;S.session=ses;
+    if(!!ses!==was)location.reload()});
+  return sbDb(sb);
+}
+/* first sign-in on an empty database: copy the snapshot in */
+async function seedFromSnapshot(d){
+  const res=await fetch("data.json",{cache:"no-store"});if(!res.ok)return false;
+  const z=await res.json();
+  await d.doc(DOC.rooms).set(z.rooms);
+  await d.doc(DOC.cats).set({list:z.categories});
+  await d.doc(DOC.items).set({list:z.items});
+  const rows=(z.ledger||[]).slice().sort((a,b)=>a.seq-b.seq).map(m=>{const c={...m};delete c.id;return{seq:c.seq,data:c}});
+  for(let i=0;i<rows.length;i+=200){const{error}=await S.sb.from("ledger").insert(rows.slice(i,i+200));if(error)throw error}
+  await d.doc(DOC.stock).set({q:z.stock});
+  return true;
+}
+function openLogin(){
+  openModal(m=>{
+    m.innerHTML=`<div class="m-head"><h2>Sign in</h2><button class="x" aria-label="Close">✕</button></div>
+      <form class="m-body login" id="lf">
+        <p class="hint">Staff accounts only. Ask Tanvir if you need one.</p>
+        <label for="le">Email</label><input id="le" type="email" autocomplete="username" required>
+        <label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" required>
+        <div class="err" id="lerr"></div>
+      </form>
+      <div class="m-foot"><div class="grow"></div><button class="btn-quiet" id="cx">Cancel</button><button class="btn-primary" id="go">Sign in</button></div>`;
+    $(".x",m).onclick=closeAll;$("#cx",m).onclick=closeAll;
+    const go=async e=>{e&&e.preventDefault();const b=$("#go",m);b.disabled=true;$("#lerr",m).textContent="";
+      const{error}=await S.sb.auth.signInWithPassword({email:$("#le",m).value.trim(),password:$("#lp",m).value});
+      b.disabled=false;
+      if(error){$("#lerr",m).textContent=/invalid/i.test(error.message)?"That email and password don't match.":error.message;return}
+      location.reload()};
+    $("#go",m).onclick=go;$("#lf",m).onsubmit=go;setTimeout(()=>$("#le",m).focus(),50);
+  });
+}
+$("#signin").onclick=()=>openLogin();
+
 async function boot(){
   render();
-  const d=await use("db");
+  let d=await use("db");
+  if(!d){
+    try{
+      const late=ms=>new Promise((_,no)=>setTimeout(()=>no(new Error("timeout")),ms));
+      d=await Promise.race([connectSupabase(),late(8000)]);
+      const probe=await Promise.race([d.doc(DOC.items).get(),late(8000)]);
+      if(!probe.exists){
+        if(S.session){toast("Setting up the shared database…");await seedFromSnapshot(d)}
+        else d=null;  /* not set up yet: show the snapshot below */
+      }
+      if(d){S.writable=!!S.session;document.body.classList.add("sb");document.body.classList.toggle("authed",!!S.session)}
+    }catch(e){console.error(e);d=null}
+  }
   if(!d){
     /* outside Claude (GitHub Pages): read the published snapshot, view only */
     try{const res=await fetch("data.json",{cache:"no-store"});
@@ -627,10 +706,10 @@ async function boot(){
         S.locs=z.rooms.locations;S.units=z.rooms.units;S.bins=z.rooms.bins;S.islands=z.rooms.islands||[];
         S.cats=z.categories;S.items=z.items;S.stock=new Map(Object.entries(z.stock));
         S.recent=(z.ledger||[]).slice().sort((a,b)=>b.seq-a.seq);
-        S.snapshotAt=z.generatedAt||null;S.writable=false;S.readonly=true;S.ready=true;render();return}}catch(e){}
+        S.snapshotAt=z.generatedAt||null;S.writable=false;S.readonly=true;if(S.sb)document.body.classList.add("sb");S.ready=true;render();return}}catch(e){}
     S.failed="nodb";S.ready=true;render();return}
   S.db=d;
-  S.user=await use("user");
+  if(!S.sb)S.user=await use("user");
   if(S.user?.can){ try{ const w=await S.user.can("data.write"); if(w===false)S.writable=false }catch{} }
   loadTimer=setTimeout(()=>{if(!S.ready){S.failed="slow";render()}},10000);
   try{
@@ -671,6 +750,13 @@ async function commit(mv){
   }
   if(m.kind!=="count"&&!(m.quantity>0))throw new Error("Enter a number above zero.");
   if(m.kind==="count"&&m.quantity<0)throw new Error("A count can't be negative.");
+  if(S.sb){
+    const after=new Map(S.stock);applyToStock(m,after);
+    const deltas={};for(const k of new Set([...after.keys(),...S.stock.keys()])){const dlt=(after.get(k)||0)-(S.stock.get(k)||0);if(dlt)deltas[k]=dlt}
+    const{data,error}=await S.sb.rpc("apply_move",{entry:m,deltas});
+    if(error)throw new Error(error.message||"That didn't save. Try again.");
+    S.stock=after;S.recent.unshift({id:String(data),...m});return String(data);
+  }
   const ref=await S.db.collection("ledger").add(m);
   applyToStock(m,S.stock);
   await S.db.doc(DOC.stock).set({q:Object.fromEntries(S.stock)});
@@ -723,6 +809,7 @@ $$("#overflow menu button").forEach(b=>b.onclick=()=>{
   if(a==="add")openFlow("receive"); else if(a==="import")openImport();
   else if(a==="export")doExport(); else if(a==="labels")openLabels();
   else if(a==="usage")openUsage();
+  else if(a==="signout"&&S.sb)S.sb.auth.signOut().then(()=>location.reload());
 });
 $("#takeout").onclick=()=>openFlow("withdraw");
 $("#gs").addEventListener("input",e=>{S.q=e.target.value;if(S.view!=="items")go("items");else render()});
@@ -1152,6 +1239,7 @@ function openFlow(kind,preItem,preBin,preSize){
   const out=kind==="withdraw",title=out?"Take out":"Add stock";
   const f={item:preItem||null,size:preSize||null,room:null,bin:preBin||null,qty:"1",who:"",why:"",err:"",q:""};
   try{f.who=localStorage.getItem("nuq.who")||""}catch{}
+  if(!f.who&&S.session?.user?.email){const e=S.session.user.email.split("@")[0].replace(/[._-]+/g," ");f.who=e.replace(/\b\w/g,c=>c.toUpperCase())}
   const natural=(a,b)=>(a.address==="NOT-PLACED")-(b.address==="NOT-PLACED")||a.address.localeCompare(b.address,undefined,{numeric:true});
   const sizeArg=()=>f.item&&sizesOf(f.item).length?(f.size||undefined):undefined;
   function choices(){

@@ -1,9 +1,10 @@
-# NU-Q Admissions merchandise
+# NU-Q Admissions inventory
 
-A view-only dashboard of the Admissions Office merchandise in the Pantry and the Main storage room.
+Live site: https://maruft56.github.io/nuq-admissions/
 
-- `index.html` is the whole app. On GitHub Pages it reads `data.json` and runs view-only.
-- `data.json` is the stock snapshot. Replace it to update the numbers; the page shows when it was taken.
-- `photos/` holds the product photos, `vendor/` holds three.js and SheetJS.
+- Anyone with the link can see stock. Staff sign in to take out or add stock.
+- Data lives in Supabase (free plan). Changes show up for everyone within a second.
+- If Supabase can't be reached, the page shows the last snapshot (`data.json`) read-only.
 
-Every push to `main` republishes the site through `.github/workflows/pages.yml`.
+Staff accounts: Supabase > Authentication > Users > Add user > Create new user (tick "Auto Confirm User").
+Database setup: run `setup.sql` once in Supabase > SQL Editor.
