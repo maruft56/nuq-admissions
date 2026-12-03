@@ -696,7 +696,7 @@ async function boot(){
         if(S.session){toast("Setting up the shared database…");await seedFromSnapshot(d)}
         else d=null;  /* not set up yet: show the snapshot below */
       }
-      if(d){S.writable=!!S.session;document.body.classList.add("sb");document.body.classList.toggle("authed",!!S.session)}
+      if(d){let ed=false;if(S.session){try{const r=await S.sb.rpc("is_editor");ed=r.data===true}catch{}}S.writable=ed;if(S.session&&!ed)setTimeout(()=>toast("Your account can view but not change stock. Ask Tanvir to add you."),800);document.body.classList.add("sb");document.body.classList.toggle("authed",!!S.session)}
     }catch(e){console.error(e);d=null}
   }
   if(!d){
