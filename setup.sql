@@ -1,3 +1,5 @@
+-- Already applied to the live Supabase project. Kept for reference.
+-- Staff who can edit are listed in the public.editors table.
 -- NU-Q Admissions inventory: run this once in Supabase > SQL Editor.
 
 create table if not exists public.docs (
