@@ -663,21 +663,30 @@ async function seedFromSnapshot(d){
   await d.doc(DOC.stock).set({q:z.stock});
   return true;
 }
-function openLogin(){
+function openLogin(first){
   openModal(m=>{
-    m.innerHTML=`<div class="m-head"><h2>Sign in</h2><button class="x" aria-label="Close">✕</button></div>
+    m.innerHTML=`<div class="m-head"><h2>${first?"Set your password":"Sign in"}</h2><button class="x" aria-label="Close">✕</button></div>
       <form class="m-body login" id="lf">
-        <p class="hint">Staff accounts only. Ask Tanvir if you need one.</p>
+        <p class="hint">${first?"First time here? Enter your Northwestern email and choose a password (8 or more characters).":"Staff accounts only."}</p>
         <label for="le">Email</label><input id="le" type="email" autocomplete="username" required>
-        <label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" required>
+        <label for="lp">${first?"Choose a password":"Password"}</label><input id="lp" type="password" autocomplete="${first?"new-password":"current-password"}" required>
+        ${first?`<label for="lp2">Type it again</label><input id="lp2" type="password" autocomplete="new-password" required>`:""}
         <div class="err" id="lerr"></div>
+        <p class="hint" style="margin-top:14px"><a href="#" id="sw">${first?"I already have a password":"First time here? Set your password"}</a></p>
       </form>
-      <div class="m-foot"><div class="grow"></div><button class="btn-quiet" id="cx">Cancel</button><button class="btn-primary" id="go">Sign in</button></div>`;
+      <div class="m-foot"><div class="grow"></div><button class="btn-quiet" id="cx">Cancel</button><button class="btn-primary" id="go">${first?"Create and sign in":"Sign in"}</button></div>`;
     $(".x",m).onclick=closeAll;$("#cx",m).onclick=closeAll;
-    const go=async e=>{e&&e.preventDefault();const b=$("#go",m);b.disabled=true;$("#lerr",m).textContent="";
-      const{error}=await S.sb.auth.signInWithPassword({email:$("#le",m).value.trim(),password:$("#lp",m).value});
-      b.disabled=false;
-      if(error){$("#lerr",m).textContent=/invalid/i.test(error.message)?"That email and password don't match.":error.message;return}
+    $("#sw",m).onclick=e=>{e.preventDefault();openLogin(!first)};
+    const fail=t=>{$("#lerr",m).textContent=t;$("#go",m).disabled=false};
+    const go=async e=>{e&&e.preventDefault();$("#go",m).disabled=true;$("#lerr",m).textContent="";
+      const email=$("#le",m).value.trim(),pw=$("#lp",m).value;
+      if(first){
+        if(pw!==$("#lp2",m).value)return fail("The two passwords don't match.");
+        const{error}=await S.sb.rpc("claim_account",{p_email:email,p_password:pw});
+        if(error)return fail(error.message);
+      }
+      const{error}=await S.sb.auth.signInWithPassword({email,password:pw});
+      if(error)return fail(/invalid/i.test(error.message)?"That email and password don't match.":error.message);
       location.reload()};
     $("#go",m).onclick=go;$("#lf",m).onsubmit=go;setTimeout(()=>$("#le",m).focus(),50);
   });
