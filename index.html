@@ -1,0 +1,2126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NU-Q Admissions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Noto+Serif:wght@400;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF; --surface2:#F7F6F8; --line:#E4E2E6; --line-strong:#D3D0D7;
+  --ink:#1A1A1A; --ink2:#5C5862; --ink3:#8E8A94;
+  --purple:#4E2A84; --purple-dk:#3D2068;
+  --warn:#B45309; --warn-bg:#FEF3C7;
+  --err:#B42318; --err-bg:#FEE4E2;
+  --ok:#067647; --ok-bg:#DCFAE6;
+  --font-display:'Noto Serif',Georgia,serif;
+  --font-ui:'Poppins',system-ui,sans-serif;
+  --font-text:'IBM Plex Sans',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,monospace;
+  --shadow-card:0 1px 2px rgba(26,26,26,.04),0 1px 3px rgba(26,26,26,.06);
+  --shadow-float:0 4px 6px -2px rgba(26,26,26,.05),0 12px 28px -6px rgba(26,26,26,.14);
+  --ease:cubic-bezier(.22,.61,.36,1); --dur:220ms;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:var(--font-text); font-size:14px; line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none;padding:0}
+a{color:var(--purple);text-decoration:none}
+:focus-visible{outline:2px solid var(--purple);outline-offset:2px;border-radius:4px}
+.mono{font-family:var(--font-mono);font-variant-ligatures:none}
+h1,h2,h3{margin:0;font-weight:400}
+.serif{font-family:var(--font-display)}
+
+/* ---------- header ---------- */
+#top{
+  height:56px; display:flex; align-items:center; gap:28px;
+  padding:0 24px; border-bottom:1px solid var(--line);
+  background:var(--bg); position:sticky; top:0; z-index:40;
+}
+#brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+#brand img{height:28px;width:auto;display:block}
+#brand .fallback{font-family:var(--font-ui);font-weight:600;font-size:18px;color:var(--purple);letter-spacing:-.01em}
+#brand .name{font-family:var(--font-ui);font-weight:500;font-size:15px;color:var(--ink);letter-spacing:-.005em;white-space:nowrap}
+#nav{display:flex;gap:4px}
+#nav button{
+  font-family:var(--font-ui);font-size:14px;font-weight:400;color:var(--ink2);
+  padding:6px 12px;border-radius:6px;transition:color var(--dur) var(--ease);
+}
+#nav button:hover{color:var(--ink)}
+#nav button[aria-current="page"]{color:var(--purple);font-weight:500}
+#top .spacer{flex:1}
+#globalsearch{
+  display:flex;align-items:center;gap:8px;width:260px;
+  border:1px solid var(--line);border-radius:6px;padding:6px 10px;
+  transition:border-color var(--dur) var(--ease);
+}
+#globalsearch:focus-within{border-color:var(--line-strong)}
+#globalsearch input{border:none;outline:none;background:none;width:100%;font-size:13px}
+#globalsearch input::placeholder{color:var(--ink3)}
+.btn-primary{
+  font-family:var(--font-ui);font-weight:500;font-size:13px;
+  background:var(--purple);color:#fff;padding:8px 16px;border-radius:6px;
+  transition:background var(--dur) var(--ease);white-space:nowrap;
+}
+.btn-primary:hover{background:var(--purple-dk)}
+.btn-primary[disabled]{opacity:.45;cursor:not-allowed}
+.btn-quiet{
+  font-family:var(--font-ui);font-size:13px;color:var(--ink2);
+  padding:7px 12px;border:1px solid var(--line);border-radius:6px;
+  transition:border-color var(--dur) var(--ease),color var(--dur) var(--ease);
+}
+.btn-quiet:hover{border-color:var(--line-strong);color:var(--ink)}
+#overflow{position:relative;flex-shrink:0}
+#overflow>button{width:32px;height:32px;border-radius:6px;color:var(--ink3);display:grid;place-items:center;transition:color var(--dur) var(--ease)}
+#overflow>button:hover{color:var(--ink)}
+#overflow menu{
+  display:none;position:absolute;right:0;top:38px;margin:0;padding:6px;
+  background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow-float);
+  min-width:160px;list-style:none;z-index:50;
+}
+#overflow.open menu{display:block}
+#overflow menu button{
+  display:block;width:100%;text-align:left;padding:7px 10px;border-radius:5px;
+  font-family:var(--font-ui);font-size:13px;color:var(--ink2);
+}
+#overflow menu button:hover{background:var(--surface2);color:var(--ink)}
+
+/* ---------- layout ---------- */
+main{min-height:calc(100vh - 56px)}
+.page{max-width:920px;margin:0 auto;padding:48px 24px 96px}
+.page.wide{max-width:1240px}
+.page>h1{font-family:var(--font-display);font-size:30px;font-weight:400;letter-spacing:-.015em;margin-bottom:8px}
+.page>.sub{color:var(--ink2);font-size:14px;margin-bottom:44px}
+.section-label{
+  font-family:var(--font-ui);font-size:11px;font-weight:500;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--ink3);margin-bottom:16px;
+}
+
+/* ---------- overview ---------- */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px}
+.tiles.four{grid-template-columns:repeat(4,1fr)}
+.tile{border:1px solid var(--line);border-radius:10px;padding:20px 22px;background:#fff}
+.tile .n{font-family:var(--font-ui);font-size:32px;font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.tile .n.warn{color:var(--warn)}
+.tile .d{color:var(--ink2);font-size:13px;margin-top:6px}
+.ovgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;margin-bottom:20px}
+.card2{border:1px solid var(--line);border-radius:14px;padding:24px 26px;background:#fff}
+.card2.full{margin-bottom:20px}
+.card2 .ch{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.card2 .section-label{margin-bottom:6px}
+.card2 .ct{font-family:var(--font-display);font-size:19px;color:var(--ink)}
+.donutwrap{display:flex;align-items:center;gap:36px;flex-wrap:wrap}
+.dn{position:relative;width:240px;height:240px;flex-shrink:0}
+.dn svg{width:100%;height:100%;display:block}
+.dn .sl{transition:opacity 200ms var(--ease);cursor:default}
+.dn .sl.dim,.lg .lr.dim{opacity:.3}
+.dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center;padding:0 60px}
+.dc .dv{font-family:var(--font-ui);font-size:28px;font-weight:500;letter-spacing:-.02em}
+.dc .dl{font-size:12px;color:var(--ink2);margin-top:2px;line-height:1.35}
+.lg{flex:1;min-width:220px}
+.lg .lr{display:grid;grid-template-columns:12px 1fr auto 44px;gap:12px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line);transition:opacity 200ms var(--ease)}
+.lg .lr:last-child{border-bottom:none}
+.lg i{width:12px;height:12px;border-radius:3px}
+.lg .ln{font-size:14px}
+.lg .lv{font-family:var(--font-mono);font-size:13.5px}
+.lg .lp{font-family:var(--font-mono);font-size:12px;color:var(--ink3);text-align:right}
+.lowl{display:flex;flex-direction:column}
+.lowr,.cir,.mr{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:10px 6px;border-radius:8px;transition:background var(--dur) var(--ease)}
+.lowr:hover,.cir:hover,.mr:hover{background:var(--surface2)}
+.lowr .ln{flex:1;min-width:0}
+.lowr .nm,.cir .cn{font-size:14px;line-height:1.35}
+.lowr .sb{font-size:12px;color:var(--ink3);margin-top:2px}
+.lowr .lq{font-family:var(--font-mono);font-size:16px;color:var(--warn)}
+.lowr .lq.z{color:var(--err)}
+.hlg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink2);align-items:center}
+.hlg span{display:inline-flex;align-items:center;gap:6px}
+.hlg i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.whgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.maps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:start}
+.hmt{font-family:var(--font-ui);font-size:12px;font-weight:500;color:var(--ink2);margin-bottom:10px}
+.heat{display:block;width:100%;height:auto}
+.heat .cell{cursor:pointer;outline:none}
+.heat .cell rect{transition:stroke var(--dur) var(--ease)}
+.heat .cell:hover rect,.heat .cell:focus-visible rect{stroke:#1A1A1A;stroke-width:1.5}
+.heat .cell.sel rect{stroke:#1A1A1A;stroke-width:2.5}
+.heat .hc{font-family:var(--font-mono);font-size:11px}
+.heat .hq{font-family:var(--font-mono);font-size:13px;font-weight:500}
+.heat .ht{font-family:var(--font-ui);font-size:10.5px;fill:#8E8A94;letter-spacing:.06em;text-transform:uppercase}
+.heat .hl{font-family:var(--font-ui);font-size:10px;fill:#8E8A94}
+.cellinfo{border-left:1px solid var(--line);padding-left:24px;min-height:200px}
+.cih{margin-bottom:8px}
+.cic{font-family:var(--font-mono);font-size:26px}
+.ciw{font-size:13px;color:var(--ink2);margin-top:2px}
+.cit{font-size:13px;color:var(--ink2);margin-bottom:12px}
+.cit span{font-family:var(--font-ui);font-size:20px;font-weight:500;color:var(--ink)}
+.cir .cn{flex:1;min-width:0}
+.cir .cs{font-family:var(--font-mono);font-size:11px;color:var(--ink3);margin-top:2px}
+.cir .cq{font-family:var(--font-mono);font-size:14px}
+.meters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 36px}
+.mr .mn{width:190px;font-size:14px;line-height:1.35;flex-shrink:0}
+.mr .mb{flex:1;height:10px;background:var(--surface2);border-radius:5px;overflow:hidden}
+.mr .mb span{display:block;height:100%;background:var(--purple);border-radius:0 5px 5px 0}
+.mr .mq{font-family:var(--font-mono);font-size:14px;width:58px;text-align:right}
+@media(max-width:1000px){.ovgrid,.whgrid,.maps,.meters{grid-template-columns:1fr}.cellinfo{border-left:none;padding-left:0;border-top:1px solid var(--line);padding-top:18px}}
+@media(max-width:860px){.tiles.four{grid-template-columns:1fr 1fr}.mr .mn{width:120px}}
+
+/* ---------- tables ---------- */
+.toolbar{display:flex;align-items:center;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.toolbar .grow{flex:1}
+select.filter,input.filter{
+  border:1px solid var(--line);border-radius:6px;padding:7px 10px;
+  font-family:var(--font-text);font-size:13px;background:#fff;outline:none;
+  transition:border-color var(--dur) var(--ease);
+}
+select.filter:focus,input.filter:focus{border-color:var(--line-strong)}
+table{width:100%;border-collapse:collapse}
+thead th{
+  font-family:var(--font-ui);font-size:11px;font-weight:500;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--ink3);text-align:left;
+  padding:0 12px 10px;border-bottom:1px solid var(--line);position:sticky;top:56px;background:#fff;z-index:10;
+}
+thead th.num{text-align:right}
+thead th.sortable{cursor:pointer}
+thead th.sortable:hover{color:var(--ink2)}
+tbody tr{border-bottom:1px solid var(--line);cursor:pointer;transition:background var(--dur) var(--ease)}
+tbody tr:hover{background:var(--surface2)}
+tbody td{padding:13px 12px;vertical-align:middle}
+tbody td.num{text-align:right;font-family:var(--font-mono);font-size:13px}
+.thumb{width:34px;height:34px;border-radius:5px;background:var(--surface2);border:1px solid var(--line);object-fit:contain;padding:2px;display:block}
+.thumb.ph{display:grid;place-items:center;font-family:var(--font-ui);font-size:10px;color:var(--ink3)}
+.iname{font-weight:400}
+.isize{color:var(--ink3);font-size:12px;margin-left:6px;font-family:var(--font-ui)}
+.pill{
+  display:inline-block;font-family:var(--font-ui);font-size:11px;font-weight:500;
+  padding:3px 9px;border-radius:20px;white-space:nowrap;
+}
+.swatch{display:inline-block;width:11px;height:11px;border-radius:3px;border:1px solid rgba(26,26,26,.14);vertical-align:-1px;margin-right:7px}
+.where{font-family:var(--font-mono);font-size:12px;color:var(--ink2);white-space:nowrap}
+.where .q{color:var(--ink)}
+.where .sep{color:var(--ink3);margin:0 2px}
+.flag{font-family:var(--font-ui);font-size:11px;font-weight:500;padding:3px 8px;border-radius:5px;white-space:nowrap}
+.flag.low{color:var(--warn);background:var(--warn-bg)}
+.flag.out{color:var(--err);background:var(--err-bg)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;background:#fff;transition:box-shadow var(--dur) var(--ease)}
+.card:hover{box-shadow:var(--shadow-card)}
+.card .ph{aspect-ratio:4/3;background:var(--surface2);display:grid;place-items:center;border-bottom:1px solid var(--line);overflow:hidden}
+.card .ph img{max-width:90%;max-height:90%;width:auto;height:auto;object-fit:contain}
+.card .body{padding:12px 14px}
+.card .body .nm{font-size:13px;line-height:1.4;margin-bottom:7px}
+.card .body .mt{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card .body .qt{font-family:var(--font-mono);font-size:13px}
+
+/* ---------- slide-over + modal ---------- */
+.scrim{
+  position:fixed;inset:0;background:rgba(26,26,26,.28);z-index:60;
+  opacity:0;pointer-events:none;transition:opacity var(--dur) var(--ease);
+}
+.scrim.show{opacity:1;pointer-events:auto}
+#sheet{
+  position:fixed;top:0;right:0;bottom:0;width:440px;max-width:92vw;background:#fff;z-index:70;
+  border-left:1px solid var(--line);box-shadow:var(--shadow-float);
+  transform:translateX(100%);transition:transform 260ms var(--ease);
+  display:flex;flex-direction:column;
+}
+#sheet.show{transform:none}
+.sheet-head{display:flex;align-items:flex-start;gap:12px;padding:22px 24px 18px;border-bottom:1px solid var(--line)}
+.sheet-head h2{font-family:var(--font-display);font-size:19px;line-height:1.35;flex:1}
+.sheet-body{flex:1;overflow-y:auto;padding:24px}
+.x{width:28px;height:28px;border-radius:5px;color:var(--ink3);display:grid;place-items:center;flex-shrink:0;transition:background var(--dur) var(--ease)}
+.x:hover{background:var(--surface2);color:var(--ink)}
+.kv{display:grid;grid-template-columns:118px 1fr;gap:10px 16px;font-size:13px;margin-bottom:28px}
+.kv dt{color:var(--ink3);font-family:var(--font-ui);font-size:12px}
+.kv dd{margin:0}
+.locrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.locrow:last-child{border-bottom:none}
+.locrow .ad{flex:1;font-family:var(--font-mono);font-size:13px}
+.locrow .ad small{display:block;font-family:var(--font-ui);font-size:11px;color:var(--ink3);margin-top:3px}
+.stepper{display:flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.stepper button{width:28px;height:28px;display:grid;place-items:center;color:var(--ink2);font-family:var(--font-ui);transition:background var(--dur) var(--ease)}
+.stepper button:hover{background:var(--surface2);color:var(--ink)}
+.stepper .v{min-width:40px;text-align:center;font-family:var(--font-mono);font-size:13px}
+.timeline{margin-top:8px}
+.tl{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}
+.tl:last-child{border-bottom:none}
+.tl .dot{width:7px;height:7px;border-radius:50%;background:var(--line-strong);margin-top:7px;flex-shrink:0}
+.tl .b{flex:1;line-height:1.5}
+.tl .t{color:var(--ink3);font-size:11px;font-family:var(--font-ui);margin-top:3px}
+
+#modal{
+  position:fixed;left:50%;top:84px;transform:translate(-50%,-8px);width:520px;max-width:94vw;
+  background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow-float);
+  z-index:70;opacity:0;pointer-events:none;transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease);
+  max-height:calc(100vh - 140px);display:flex;flex-direction:column;
+}
+#modal.show{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.m-head{padding:18px 22px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.m-head h2{font-family:var(--font-display);font-size:18px;flex:1}
+.m-body{padding:20px 22px;overflow-y:auto}
+.m-foot{padding:14px 22px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.m-foot .grow{flex:1}
+.field{margin-bottom:18px}
+.field label{display:block;font-family:var(--font-ui);font-size:12px;color:var(--ink2);margin-bottom:6px}
+.field input,.field select,.field textarea{
+  width:100%;border:1px solid var(--line);border-radius:6px;padding:9px 11px;
+  font-family:var(--font-text);font-size:14px;outline:none;background:#fff;
+  transition:border-color var(--dur) var(--ease);
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--purple)}
+.field .hint{font-size:12px;color:var(--ink3);margin-top:6px}
+.pickers{max-height:210px;overflow-y:auto;border:1px solid var(--line);border-radius:6px}
+.pick{display:flex;align-items:center;gap:11px;padding:10px 12px;cursor:pointer;border-bottom:1px solid var(--line);transition:background var(--dur) var(--ease)}
+.pick:last-child{border-bottom:none}
+.pick:hover,.pick.on{background:var(--surface2)}
+.pick.on{box-shadow:inset 2px 0 0 var(--purple)}
+.pick .nm{flex:1;font-size:13px;line-height:1.4}
+.pick .qt{font-family:var(--font-mono);font-size:12px;color:var(--ink2)}
+.err{color:var(--err);background:var(--err-bg);padding:10px 12px;border-radius:6px;font-size:13px;margin-bottom:16px}
+.okmsg{color:var(--ok);background:var(--ok-bg);padding:10px 12px;border-radius:6px;font-size:13px;margin-bottom:16px}
+
+.fitem{display:flex;align-items:center;gap:14px;padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:20px}
+.fitem .ithumb.sm{width:56px;height:56px}
+.fitem .fi{flex:1;min-width:0}
+.fitem .fn{font-size:14.5px;font-weight:500;line-height:1.35}
+.fitem .fs{font-family:var(--font-mono);font-size:12px;color:var(--ink2);margin-top:3px}
+.link{font-family:var(--font-ui);font-size:12.5px;color:var(--purple)}
+.seg.wide{display:flex}
+.seg.wide button{flex:1;display:flex;justify-content:center;align-items:baseline;gap:8px;padding:9px 12px}
+.seg.wide button span{font-family:var(--font-mono);font-size:12px;color:var(--ink3)}
+.seg button[disabled]{opacity:.4;cursor:not-allowed}
+.szpick{display:flex;gap:8px;flex-wrap:wrap}
+.szpick button{min-width:60px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-family:var(--font-ui);font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.szpick button span{font-family:var(--font-mono);font-size:11px;color:var(--ink3)}
+.szpick button[aria-pressed="true"]{border-color:var(--purple);box-shadow:inset 0 0 0 1px var(--purple)}
+.szpick button[disabled]{opacity:.35;cursor:not-allowed}
+.pick .ithumb.sm{width:44px;height:44px}
+body.ro #takeout,body.ro #overflow [data-act="add"],body.ro #overflow [data-act="import"],body.ro #nav [data-view="count"]{display:none}
+/* ---------- toast ---------- */
+#toasts{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:8px;align-items:center}
+.toast{
+  display:flex;align-items:center;gap:14px;background:var(--ink);color:#fff;
+  padding:11px 16px;border-radius:8px;font-size:13px;box-shadow:var(--shadow-float);
+  animation:tin var(--dur) var(--ease);
+}
+.toast button{font-family:var(--font-ui);font-size:12px;font-weight:500;color:#C9B2EC}
+@keyframes tin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- items: shared ---------- */
+.nophoto{font-family:var(--font-ui);font-size:11px;color:var(--ink3)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:3px;background:#fff;gap:2px}
+.seg button{font-family:var(--font-ui);font-size:13px;color:var(--ink2);padding:6px 16px;border-radius:6px;transition:background var(--dur) var(--ease),color var(--dur) var(--ease)}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--surface2);color:var(--ink);font-weight:500;box-shadow:inset 0 0 0 1px var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:baseline;font-family:var(--font-mono);font-size:12px;padding:4px 9px;border-radius:6px;background:var(--surface2);border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.chip .n{color:var(--ink2);margin-left:7px}
+.chip.np{background:var(--warn-bg);border-color:#F3D58F;color:var(--warn)}
+.chip.np .n{color:var(--warn)}
+.isub{font-size:12.5px;color:var(--ink2);margin-top:4px;font-family:var(--font-mono);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.isub .swatch{margin-right:0}
+.isub .dot{color:var(--ink3)}
+
+/* list */
+.ilist tbody td{padding:16px 12px}
+.ithumb{width:96px;height:96px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.ithumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ithumb .nophoto{font-size:14px}
+.ithumb.sm{width:44px;height:44px;border-radius:8px;flex-shrink:0}
+.iname2{font-size:15px;font-weight:500;line-height:1.35;color:var(--ink)}
+.bigq{font-family:var(--font-mono);font-size:16px;text-align:right;white-space:nowrap}
+
+/* shop */
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:36px 24px}
+.sc{cursor:pointer;outline:none}
+.sc .sq{position:relative;aspect-ratio:1/1;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;place-items:center}
+.sc .sq img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 520ms var(--ease)}
+.sc:hover .sq img,.sc:focus-visible .sq img{transform:scale(1.05)}
+.sc:focus-visible .sq{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--purple)}
+.sc .fpos{position:absolute;top:12px;left:12px}
+.sc .ov{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:10px;
+  padding:12px 13px;box-shadow:var(--shadow-float);opacity:0;transform:translateY(10px);transition:opacity 240ms var(--ease),transform 240ms var(--ease);pointer-events:none}
+.sc:hover .ov,.sc:focus-within .ov{opacity:1;transform:none;pointer-events:auto}
+.ov .r1{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px}
+.ov .lbl{font-family:var(--font-ui);font-size:11px;font-weight:500;color:var(--ink3);letter-spacing:.06em;text-transform:uppercase}
+.ov .stk{font-family:var(--font-mono);font-size:16px}
+.ov .r2{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.ov .col{font-size:12px;color:var(--ink2);display:inline-flex;align-items:center}
+.ov .qa{margin-top:12px;width:100%}
+.sc .meta{padding:14px 2px 0}
+.sc .nm{font-size:14.5px;line-height:1.4;color:var(--ink);font-weight:500}
+.sc .ln2{display:flex;justify-content:space-between;align-items:baseline;margin-top:5px}
+.sc .cat{font-family:var(--font-ui);font-size:12px;color:var(--ink3)}
+.sc .q{font-family:var(--font-mono);font-size:13.5px}
+
+/* item page */
+.back{font-family:var(--font-ui);font-size:13px;color:var(--ink2);margin-bottom:30px;padding:6px 0;transition:color var(--dur) var(--ease)}
+.back:hover{color:var(--ink)}
+.ip{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:start}
+.ip .hero{aspect-ratio:1/1;background:#fff;border:1px solid var(--line);border-radius:14px;display:grid;place-items:center;overflow:hidden;position:sticky;top:80px}
+.ip .hero img{width:100%;height:100%;object-fit:cover;display:block}
+.ip h1{font-family:var(--font-display);font-size:32px;font-weight:400;letter-spacing:-.015em;line-height:1.22;margin:14px 0 4px}
+.ip .stock{display:flex;align-items:baseline;gap:10px;margin:26px 0 6px;flex-wrap:wrap}
+.ip .stock .n{font-family:var(--font-ui);font-size:44px;font-weight:500;letter-spacing:-.02em;line-height:1}
+.ip .stock .u{color:var(--ink2);font-size:14px}
+.ip .hint{font-size:13px;color:var(--ink3)}
+.ip .actions{display:flex;gap:10px;margin:24px 0 40px}
+.ip .actions .btn-primary,.ip .actions .btn-quiet{padding:10px 20px;font-size:14px}
+.sizes{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.sizes button{font-family:var(--font-ui);font-size:13px;min-width:56px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;align-items:center;gap:2px;transition:border-color var(--dur) var(--ease)}
+.sizes button span{font-family:var(--font-mono);font-size:11px;color:var(--ink3)}
+.sizes button:hover{border-color:var(--line-strong)}
+.sizes button[aria-pressed="true"]{border-color:var(--purple);box-shadow:inset 0 0 0 1px var(--purple)}
+.where2{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px}
+.where2 .rh{display:flex;justify-content:space-between;align-items:baseline;padding:11px 18px;background:var(--surface2);border-bottom:1px solid var(--line)}
+.where2 .rn{font-family:var(--font-ui);font-size:12px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2)}
+.where2 .rq{font-family:var(--font-mono);font-size:14px}
+.where2 .qn{font-family:var(--font-mono);font-size:16px}
+.where2.empty-box{padding:16px 18px;color:var(--ink3);font-size:13px}
+.wsum{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wroom{font-size:12.5px;color:var(--ink2)}
+.chip.multi{background:#F1ECF7;border-color:#D9CCEB;color:var(--purple-dk);font-family:var(--font-ui);font-weight:500}
+.szl{font-family:var(--font-mono);font-size:12px;color:var(--ink2);margin-top:6px}
+.szl b{color:var(--ink);font-weight:500}
+.szl .sep{color:var(--ink3);margin:0 7px}
+.ov .szl{margin:0 0 8px}
+.ov .wl{font-size:12.5px;color:var(--ink2);line-height:1.45}
+.where2 .r{display:flex;align-items:center;gap:16px;padding:15px 18px;border-bottom:1px solid var(--line)}
+.where2 .r:last-child{border-bottom:none}
+.where2 .code{font-family:var(--font-mono);font-size:18px;min-width:56px}
+.where2 .code.npc{color:var(--warn)}
+.where2 .wh{flex:1;font-size:13px;color:var(--ink2);line-height:1.55}
+.where2 .wh a{font-family:var(--font-ui);font-size:12px}
+.elev{margin-top:34px}
+.elev svg{display:block;width:100%;height:auto;max-width:440px}
+.elev .cell rect{fill:#fff;stroke:#D3D0D7;stroke-width:1;transition:fill var(--dur) var(--ease)}
+.elev .cell{cursor:pointer}
+.elev .cell:hover rect{fill:#FAFAFB;stroke:#B9B5BF}
+.elev .cell.on rect{fill:#F1ECF7;stroke:#4E2A84;stroke-width:2}
+.elev .cell.np rect{stroke-dasharray:3 3}
+.elev .ec{font-family:var(--font-mono);font-size:12px;fill:#8E8A94}
+.elev .cell.on .ec{fill:#4E2A84}
+.elev .eq{font-family:var(--font-mono);font-size:13px;fill:#3D2068;font-weight:500}
+.elev .et{font-family:var(--font-ui);font-size:10.5px;font-weight:500;fill:#8E8A94;letter-spacing:.08em}
+.elev .el{font-family:var(--font-ui);font-size:10.5px;fill:#8E8A94}
+@media(max-width:860px){
+  .ip{grid-template-columns:1fr;gap:28px}
+  .ip .hero{position:static}
+  .shop{grid-template-columns:repeat(2,1fr);gap:24px 14px}
+  .ithumb{width:52px;height:52px}
+}
+
+/* ---------- 3D map ---------- */
+#map{position:relative;height:calc(100vh - 56px);background:#E8E7EA;overflow:hidden}
+#map canvas{display:block;width:100%;height:100%}
+#maptop{
+  position:absolute;top:20px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:14px;
+  pointer-events:none;z-index:10;
+}
+#mapsearch{
+  pointer-events:auto;width:340px;max-width:80vw;background:#fff;border:1px solid var(--line);
+  border-radius:8px;padding:9px 13px;box-shadow:var(--shadow-card);display:flex;align-items:center;gap:9px;
+}
+#mapsearch input{border:none;outline:none;background:none;width:100%;font-size:13px}
+#rooms{pointer-events:auto;display:flex;gap:2px}
+#rooms button{
+  font-family:var(--font-ui);font-size:13px;color:var(--ink2);padding:5px 12px;border-radius:6px;
+  transition:color var(--dur) var(--ease),background var(--dur) var(--ease);
+}
+#rooms button:hover{color:var(--ink);background:rgba(255,255,255,.6)}
+#rooms button[aria-pressed="true"]{color:var(--purple);font-weight:500;background:#fff;box-shadow:var(--shadow-card)}
+#hits{
+  pointer-events:auto;width:340px;max-width:80vw;background:#fff;border:1px solid var(--line);
+  border-radius:8px;box-shadow:var(--shadow-float);overflow:hidden;display:none;
+}
+#hits.show{display:block}
+#hits button{display:flex;width:100%;gap:10px;align-items:center;padding:10px 13px;border-bottom:1px solid var(--line);text-align:left;transition:background var(--dur) var(--ease)}
+#hits button:last-child{border-bottom:none}
+#hits button:hover{background:var(--surface2)}
+#hits .ad{font-family:var(--font-mono);font-size:12px;color:var(--ink2);flex-shrink:0}
+#hits .nm{flex:1;font-size:12px;line-height:1.35}
+#hits .qt{font-family:var(--font-mono);font-size:12px}
+#binlabel{
+  position:absolute;pointer-events:none;z-index:12;background:#fff;border:1px solid var(--line);
+  border-radius:7px;box-shadow:var(--shadow-float);padding:8px 11px;display:none;
+  transform:translate(-50%,-100%);white-space:nowrap;
+}
+#binlabel.show{display:block}
+#binlabel .a{font-family:var(--font-mono);font-size:12px;letter-spacing:.02em;margin-bottom:3px}
+#binlabel .m{font-family:var(--font-ui);font-size:11px;color:var(--ink2)}
+#binpanel{
+  position:absolute;top:0;right:0;bottom:0;width:380px;max-width:90vw;background:#fff;
+  border-left:1px solid var(--line);box-shadow:var(--shadow-float);z-index:15;
+  transform:translateX(100%);transition:transform 260ms var(--ease);display:flex;flex-direction:column;
+}
+#binpanel.show{transform:none}
+#maproom{position:absolute;bottom:0;left:0;right:0;height:0;z-index:5;pointer-events:none}
+.roomtag{
+  position:absolute;transform:translate(-50%,0);font-family:var(--font-ui);font-size:11px;font-weight:500;
+  letter-spacing:.09em;text-transform:uppercase;color:#5C5862;white-space:nowrap;
+}
+#mapmsg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--ink2);font-size:14px}
+#mobilemap{display:none}
+@media(max-width:860px){
+  #map{display:none}
+  #mobilemap{display:block}
+  #nav button[data-view="map"]{display:none}
+  .tiles{grid-template-columns:1fr;gap:12px}
+  #globalsearch{width:auto;flex:1;min-width:0}
+  #brand .name{display:none}
+  #top{gap:14px;padding:0 14px}
+  .page{padding:32px 16px 72px}
+  .hide-sm{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<header id="top">
+  <div id="brand"><span class="fallback" id="logoslot">NU-Q</span><span class="name">NU-Q Admissions</span></div>
+  <nav id="nav">
+    <button data-view="overview">Overview</button>
+    <button data-view="items">Items</button>
+    <button data-view="map">Map</button>
+    <button data-view="count">Count</button>
+  </nav>
+  <div class="spacer"></div>
+  <div id="globalsearch">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8E8A94" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></svg>
+    <input id="gs" type="search" placeholder="Search items" autocomplete="off">
+  </div>
+  <button class="btn-primary" id="takeout">Take out</button>
+  <div id="overflow">
+    <button aria-label="More" id="ovbtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
+    <menu>
+      <li><button data-act="add">Add stock</button></li>
+      <li><button data-act="import">Import a spreadsheet</button></li>
+      <li><button data-act="export">Export</button></li>
+      <li><button data-act="labels">Shelf labels</button></li>
+      <li><button data-act="usage">Usage by purpose</button></li>
+    </menu>
+  </div>
+</header>
+<main id="main"></main>
+<div class="scrim" id="scrim"></div>
+<aside id="sheet" role="dialog" aria-label="Details"></aside>
+<div id="modal" role="dialog" aria-modal="true"></div>
+<div id="toasts"></div>
+<script type="module">
+/* ============================ helpers ============================ */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n};
+const num=n=>Number(n||0).toLocaleString("en-US");
+const plural=(n,s,p)=>n===1?s:(p||s+"s");
+
+function ago(ts){
+  const s=Math.max(0,(Date.now()-ts)/1000);
+  if(s<60)return"just now";
+  const m=Math.floor(s/60); if(m<60)return m+" min ago";
+  const h=Math.floor(m/60); if(h<24)return h+" "+plural(h,"hour")+" ago";
+  const d=Math.floor(h/24); if(d<7)return d+" "+plural(d,"day")+" ago";
+  return new Date(ts).toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+}
+
+/* colour maths: one stored base hex -> readable pill fill + pill text + 3D colour */
+function hex2rgb(h){const x=String(h||"#777").replace("#","");const v=x.length===3?x.split("").map(c=>c+c).join(""):x;const n=parseInt(v,16);return[(n>>16)&255,(n>>8)&255,n&255]}
+function rgb2hex(r,g,b){return"#"+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0")).join("")}
+function rgb2hsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;
+  if(d){h=mx===r?((g-b)/d+(g<b?6:0)):mx===g?((b-r)/d+2):((r-g)/d+4);h*=60}
+  const l=(mx+mn)/2,s=d?d/(1-Math.abs(2*l-1)):0;return[h,s,l]}
+function hsl2hex(h,s,l){const a=s*Math.min(l,1-l);const f=n=>{const k=(n+h/30)%12;return l-a*Math.max(-1,Math.min(k-3,9-k,1))};
+  return rgb2hex(f(0)*255,f(8)*255,f(4)*255)}
+function lum(h){const[r,g,b]=hex2rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b}
+function contrast(a,b){const A=lum(a),B=lum(b);return(Math.max(A,B)+.05)/(Math.min(A,B)+.05)}
+/* darken a base until it clears 4.5:1 on white, so imported/pale colours stay legible */
+function readable(base){let[h,s,l]=rgb2hsl(...hex2rgb(base));let c=base,i=0;
+  while(contrast(c,"#FFFFFF")<4.5&&i<40){l=Math.max(0,l-.02);c=hsl2hex(h,Math.max(s,.18),l);i++}return c}
+function pillFill(base){const[h,s]=rgb2hsl(...hex2rgb(base));return hsl2hex(h,Math.min(.55,Math.max(.14,s*.55)),.945)}
+/* 3D box colour: keep it saturated enough to read against a white shelf */
+function boxColor(base){let[h,s,l]=rgb2hsl(...hex2rgb(base));return hsl2hex(h,Math.max(s,.3),Math.min(.62,Math.max(.3,l)))}
+
+/* ============================ state ============================ */
+const S={
+  db:null, user:null, ready:false, failed:null, writable:true,
+  cats:[], locs:[], units:[], bins:[], items:[],
+  stock:new Map(),            // key `${sku}|${binId}` -> qty
+  recent:[],                  // newest-first movements
+  view:"overview", q:"", filters:{cat:"",loc:"",low:false}, gallery:false,
+  sort:{key:"name",dir:1},
+};
+const byId=(arr,id)=>arr.find(x=>x.id===id);
+const catOf=item=>byId(S.cats,item.category_id)||{name:"—",color_hex:"#8E8A94"};
+const binOf=id=>byId(S.bins,id);
+const unitOf=binId=>{const b=binOf(binId);return b?byId(S.units,b.unit_id):null};
+const roomOf=binId=>{const u=unitOf(binId);return u?S.locs.find(l=>l.code===u.room):null};
+/* stock is keyed item | shelf | size (size only for items that come in sizes) */
+const skey=(sku,binId,size)=>sku+"|"+binId+(size?"|"+size:"");
+const pkey=k=>{const p=k.split("|");return{sku:p[0],bin:p[1],size:p[2]||null}};
+const sizeMatch=(have,want)=>want===undefined||(have||null)===(want||null);
+function qtyAt(sku,binId,size){let t=0;
+  for(const[k,v]of S.stock){const p=pkey(k);if(p.sku===sku&&p.bin===binId&&sizeMatch(p.size,size))t+=v}return t}
+function totalOf(sku,size){let t=0;
+  for(const[k,v]of S.stock){const p=pkey(k);if(p.sku===sku&&sizeMatch(p.size,size))t+=v}return t}
+function placesOf(sku,size){const by=new Map();
+  for(const[k,v]of S.stock){const p=pkey(k);if(p.sku!==sku||v<=0||!sizeMatch(p.size,size))continue;
+    const b=binOf(p.bin);if(!b)continue;
+    const e=by.get(b.id)||{bin:b,qty:0,sizes:{}};e.qty+=v;if(p.size)e.sizes[p.size]=(e.sizes[p.size]||0)+v;by.set(b.id,e)}
+  return[...by.values()].sort((a,b)=>b.qty-a.qty)}
+const SIZE_ORDER=["XS","S","M","L","XL","XXL","One Size"];
+const sizesOf=item=>(item.sizes||[]).slice().sort((a,b)=>SIZE_ORDER.indexOf(a)-SIZE_ORDER.indexOf(b));
+function roomsOf(sku,size){const by=new Map();
+  placesOf(sku,size).forEach(p=>{const r=roomOf(p.bin.id);if(!r)return;
+    const e=by.get(r.code)||{room:r,qty:0,places:[]};e.qty+=p.qty;e.places.push(p);by.set(r.code,e)});
+  return[...by.values()]}
+const photoSrc=(i,small)=>!i.photo_url?"":(small&&i.photo_url.startsWith("photos/")?i.photo_url.replace("photos/","photos/sm/"):i.photo_url);
+function stateOf(item){const t=totalOf(item.sku);
+  if(t<=0)return"out"; if(t<=(item.reorder_point||0))return"low"; return"ok"}
+
+/* ============================ ledger ============================ */
+/* The ledger is the only writer of quantity. `state/stock` is a derived
+   cache; "Recheck counts" replays every movement and reports drift. */
+function applyToStock(m,map){
+  const q=Number(m.quantity)||0;
+  if(m.kind==="count"){ map.set(skey(m.sku,m.to_bin_id,m.size),Math.max(0,q)); return }
+  if(m.from_bin_id){const k=skey(m.sku,m.from_bin_id,m.size);map.set(k,Math.max(0,(map.get(k)||0)-q))}
+  if(m.to_bin_id){const k=skey(m.sku,m.to_bin_id,m.size);map.set(k,(map.get(k)||0)+q)}
+}
+function describe(m){
+  const it=S.items.find(i=>i.sku===m.sku);
+  const nm=(it?it.name:m.sku)+(m.size?` (${m.size})`:""), who=m.actor_name||"Someone";
+  const from=m.from_bin_id?binOf(m.from_bin_id):null, to=m.to_bin_id?binOf(m.to_bin_id):null;
+  const place=b=>{if(!b)return"";if(b.address==="NOT-PLACED")return"the not-placed pile";
+    const r=roomOf(b.id);return(r?r.name+" ":"")+b.address};
+  const n=Number(m.quantity)||0;
+  if(m.kind==="withdraw")return`${who} took out ${num(n)} × ${nm} from ${place(from)}`;
+  if(m.kind==="receive") return `${who} added ${num(n)} × ${nm} to ${place(to)}`;
+  if(m.kind==="transfer")return`${who} moved ${num(n)} × ${nm} from ${place(from)} to ${place(to)}`;
+  if(m.kind==="count")   return`${who} counted ${num(n)} × ${nm} at ${place(to)}`;
+  return `${who} adjusted ${nm}`;
+}
+
+/* ============================ db ============================ */
+/* capabilities resolve later than first script run, and may resolve null */
+async function use(name){
+  try{ if(!window.claude||typeof window.claude.use!=="function")return null;
+       return await window.claude.use(name) }catch{ return null }
+}
+const DOC={rooms:"config/rooms",cats:"config/categories",items:"catalog/items",stock:"state/stock"};
+let loadTimer=null;
+
+async function boot(){
+  render();
+  const d=await use("db");
+  if(!d){
+    /* outside Claude (GitHub Pages): read the published snapshot, view only */
+    try{const res=await fetch("data.json",{cache:"no-store"});
+      if(res.ok){const z=await res.json();
+        S.locs=z.rooms.locations;S.units=z.rooms.units;S.bins=z.rooms.bins;S.islands=z.rooms.islands||[];
+        S.cats=z.categories;S.items=z.items;S.stock=new Map(Object.entries(z.stock));
+        S.recent=(z.ledger||[]).slice().sort((a,b)=>b.seq-a.seq);
+        S.snapshotAt=z.generatedAt||null;S.writable=false;S.readonly=true;S.ready=true;render();return}}catch(e){}
+    S.failed="nodb";S.ready=true;render();return}
+  S.db=d;
+  S.user=await use("user");
+  if(S.user?.can){ try{ const w=await S.user.can("data.write"); if(w===false)S.writable=false }catch{} }
+  loadTimer=setTimeout(()=>{if(!S.ready){S.failed="slow";render()}},10000);
+  try{
+    const[rooms,cats,items,stock]=await Promise.all([
+      d.doc(DOC.rooms).get(),d.doc(DOC.cats).get(),d.doc(DOC.items).get(),d.doc(DOC.stock).get()]);
+    if(rooms.exists){const r=rooms.data();S.locs=r.locations||[];S.units=r.units||[];S.bins=r.bins||[];S.islands=r.islands||[]}
+    if(cats.exists)S.cats=cats.data().list||[];
+    if(items.exists)S.items=items.data().list||[];
+    if(stock.exists){S.stock=new Map(Object.entries(stock.data().q||{}))}
+    const snap=await d.collection("ledger").orderBy("seq","desc").limit(200).get();
+    S.recent=snap.docs.map(x=>({id:x.id,...x.data()}));
+    clearTimeout(loadTimer);S.ready=true;S.failed=S.items.length?null:"empty";
+  }catch(e){clearTimeout(loadTimer);S.ready=true;S.failed="error";console.error(e)}
+  render();
+  // live updates for other people in the store room
+  try{
+    S.db.collection("ledger").orderBy("seq","desc").limit(200).onSnapshot(s=>{
+      S.recent=s.docs.map(x=>({id:x.id,...x.data()}));
+      if(S.view==="overview")render();
+    },()=>{});
+    S.db.doc(DOC.stock).onSnapshot(s=>{
+      if(s.exists){S.stock=new Map(Object.entries(s.data().q||{}));render()}
+    },()=>{});
+  }catch{}
+}
+
+async function commit(mv){
+  if(!S.db)throw new Error("Nothing is connected, so this can't be saved.");
+  if(!S.writable)throw new Error("You have view-only access to this page.");
+  const m={...mv,seq:Date.now(),at:new Date().toISOString()};
+  if(!m.size)delete m.size;
+  const it=S.items.find(x=>x.sku===m.sku);
+  if(it&&(it.sizes||[]).length&&!m.size)throw new Error("Pick a size first.");
+  // validate against current derived stock before writing
+  if(m.from_bin_id){
+    const have=qtyAt(m.sku,m.from_bin_id,m.size||null), b=binOf(m.from_bin_id);
+    if(m.quantity>have)throw new Error(`Only ${num(have)}${m.size?" in size "+m.size:""} at ${b?b.address:"that shelf"}, so ${num(m.quantity)} can't come out.`);
+  }
+  if(m.kind!=="count"&&!(m.quantity>0))throw new Error("Enter a number above zero.");
+  if(m.kind==="count"&&m.quantity<0)throw new Error("A count can't be negative.");
+  const ref=await S.db.collection("ledger").add(m);
+  applyToStock(m,S.stock);
+  await S.db.doc(DOC.stock).set({q:Object.fromEntries(S.stock)});
+  S.recent.unshift({id:ref.id,...m});
+  return ref.id;
+}
+
+async function undo(m){
+  const inv={sku:m.sku,size:m.size,actor_name:m.actor_name,reason:"Undo",note:"",reverses:m.id};
+  if(m.kind==="withdraw")Object.assign(inv,{kind:"receive",quantity:m.quantity,to_bin_id:m.from_bin_id,from_bin_id:null});
+  else if(m.kind==="receive")Object.assign(inv,{kind:"withdraw",quantity:m.quantity,from_bin_id:m.to_bin_id,to_bin_id:null});
+  else if(m.kind==="transfer")Object.assign(inv,{kind:"transfer",quantity:m.quantity,from_bin_id:m.to_bin_id,to_bin_id:m.from_bin_id});
+  else throw new Error("A count can't be undone. Record a new count instead.");
+  if(S.recent.some(x=>x.reverses===m.id))throw new Error("That's already been undone.");
+  await commit(inv);
+}
+
+/* replay the whole ledger and report drift, never silently overwrite */
+async function recheck(){
+  const all=[];let seen=0;
+  const snap=await S.db.collection("ledger").orderBy("seq","asc").limit(1000).get();
+  snap.docs.forEach(d=>{all.push({id:d.id,...d.data()});seen++});
+  const rebuilt=new Map();
+  all.sort((a,b)=>(a.seq||0)-(b.seq||0)).forEach(m=>applyToStock(m,rebuilt));
+  const keys=new Set([...rebuilt.keys(),...S.stock.keys()]);
+  const drift=[];
+  for(const k of keys){const a=rebuilt.get(k)||0,b=S.stock.get(k)||0;if(a!==b)drift.push({k,ledger:a,cached:b})}
+  return{seen,drift,rebuilt};
+}
+
+/* ============================ chrome ============================ */
+function toast(msg,action){
+  const t=el("div","toast");t.append(el("span",null,msg));
+  if(action){const b=el("button",null,action.label);b.onclick=()=>{t.remove();action.run()};t.append(b)}
+  $("#toasts").append(t);setTimeout(()=>t.remove(),action?10000:4200);
+}
+function closeAll(){$("#scrim").classList.remove("show");$("#sheet").classList.remove("show");$("#modal").classList.remove("show")}
+$("#scrim").onclick=closeAll;
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){closeAll();window.hideBinPanel&&window.hideBinPanel()}
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openFlow("withdraw")}
+});
+function openSheet(build){const s=$("#sheet");s.innerHTML="";build(s);$("#scrim").classList.add("show");s.classList.add("show")}
+function openModal(build){const m=$("#modal");m.innerHTML="";build(m);$("#scrim").classList.add("show");m.classList.add("show")}
+
+$("#ovbtn").onclick=e=>{e.stopPropagation();$("#overflow").classList.toggle("open")};
+document.addEventListener("click",()=>$("#overflow").classList.remove("open"));
+$$("#overflow menu button").forEach(b=>b.onclick=()=>{
+  const a=b.dataset.act;$("#overflow").classList.remove("open");
+  if(a==="add")openFlow("receive"); else if(a==="import")openImport();
+  else if(a==="export")doExport(); else if(a==="labels")openLabels();
+  else if(a==="usage")openUsage();
+});
+$("#takeout").onclick=()=>openFlow("withdraw");
+$("#gs").addEventListener("input",e=>{S.q=e.target.value;if(S.view!=="items")go("items");else render()});
+$$("#nav button").forEach(b=>b.onclick=()=>go(b.dataset.view));
+function go(v){S.view=v;const nv=v==="item"?"items":v;
+  $$("#nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.view===nv?"page":"false"));render()}
+
+/* optional official logo, dropped in later as an asset */
+(function(){const img=new Image();img.onload=()=>{const s=$("#logoslot");s.replaceWith(Object.assign(img,{alt:"NU-Q"}))};
+  img.onerror=()=>{};img.src="brand/nuq-logo.svg"})();
+
+/* ============================ render ============================ */
+function render(){
+  const m=$("#main");
+  document.body.classList.toggle("ro",!S.writable);
+  if(!S.ready){m.innerHTML='<div class="page"><p class="empty">Loading the store room…</p></div>';return}
+  if(S.failed==="nodb"){m.innerHTML='<div class="page"><h1 class="serif">Not connected</h1><p class="sub">Sign in to load the store room. Shared data needs an account.</p></div>';return}
+  if(S.failed==="error"){m.innerHTML='<div class="page"><h1 class="serif">Couldn’t reach the data</h1><p class="sub">The store room data can’t be reached right now. Your counts are safe — try again shortly.</p></div>';return}
+  if(S.failed==="empty"){m.innerHTML='<div class="page"><h1 class="serif">Nothing here yet</h1><p class="sub">No items have been recorded. Import your spreadsheet to get started.</p><button class="btn-primary" id="imp0">Import a spreadsheet</button></div>';$("#imp0").onclick=openImport;return}
+  if(S.view==="overview")viewOverview(m);
+  else if(S.view==="items")viewItems(m);
+  else if(S.view==="map")viewMap(m);
+  else if(S.view==="count")viewCount(m);
+  else if(S.view==="item")viewItem(m);
+  if(S.failed==="slow")toastOnce();
+}
+let slowShown=false;function toastOnce(){if(!slowShown){slowShown=true;toast("This may be out of date — still reaching the data.")}}
+
+/* ---------- overview ---------- */
+const HEAT=[{max:0,fill:"#FFFFFF",ink:"#8E8A94",label:"Empty"},{max:49,fill:"#B29AD9",ink:"#1A1A1A",label:"1 to 49"},
+  {max:199,fill:"#9375C8",ink:"#FFFFFF",label:"50 to 199"},{max:799,fill:"#7452B5",ink:"#FFFFFF",label:"200 to 799"},
+  {max:1999,fill:"#56349A",ink:"#FFFFFF",label:"800 to 1,999"},{max:Infinity,fill:"#3D2068",ink:"#FFFFFF",label:"2,000 or more"}];
+const heatOf=q=>HEAT.find(h=>q<=h.max);
+function binTotal(id){let t=0;for(const[k,v]of S.stock)if(pkey(k).bin===id)t+=v;return t}
+function binItems(id){const by=new Map();
+  for(const[k,v]of S.stock){const p=pkey(k);if(p.bin!==id||v<=0)continue;
+    const i=S.items.find(x=>x.sku===p.sku);if(!i)continue;
+    const e=by.get(i.sku)||{i,q:0,sizes:{}};e.q+=v;if(p.size)e.sizes[p.size]=v;by.set(i.sku,e)}
+  return[...by.values()].sort((a,b)=>b.q-a.q)}
+let ovMode="units",ovCell=null;
+
+function viewOverview(m){
+  const items=S.items.filter(i=>i.is_active!==false);
+  const units=[...S.stock.values()].reduce((a,b)=>a+b,0);
+  const low=items.filter(i=>stateOf(i)!=="ok").sort((a,b)=>totalOf(a.sku)-totalOf(b.sku));
+  const np=S.bins.find(b=>b.address==="NOT-PLACED"),unplaced=np?binTotal(np.id):0;
+  const roomT=code=>S.bins.filter(b=>roomOf(b.id)?.code===code).reduce((a,b)=>a+binTotal(b.id),0);
+  const top=items.map(i=>({i,q:totalOf(i.sku)})).sort((a,b)=>b.q-a.q).slice(0,8);
+  m.innerHTML=`<div class="page wide">
+    <h1>Overview</h1>
+    <p class="sub">Admissions Office merchandise across the Pantry and the Main storage room.${S.snapshotAt?` Updated ${esc(new Date(S.snapshotAt).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))}.`:""}</p>
+    <div class="tiles four">
+      <div class="tile"><div class="n">${num(units)}</div><div class="d">items in stock</div></div>
+      <div class="tile"><div class="n">${num(items.length)}</div><div class="d">different products</div></div>
+      <div class="tile"><div class="n${low.length?" warn":""}">${num(low.length)}</div><div class="d">running low or out</div></div>
+      <div class="tile"><div class="n">${num(unplaced)}</div><div class="d">not yet on a shelf</div></div>
+    </div>
+    <div class="ovgrid">
+      <section class="card2">
+        <div class="ch"><div><div class="section-label">What is in stock</div><div class="ct">By category</div></div>
+          <div class="seg"><button data-m="units" aria-pressed="${ovMode==="units"}">Items</button><button data-m="products" aria-pressed="${ovMode==="products"}">Products</button></div></div>
+        <div class="donutwrap"><div class="dn"><svg id="donut" viewBox="0 0 240 240" role="img"></svg><div class="dc" id="dc"></div></div><div class="lg" id="lg"></div></div>
+      </section>
+      <section class="card2">
+        <div class="ch"><div><div class="section-label">Needs restocking</div><div class="ct">${low.length?`${num(low.length)} ${plural(low.length,"product")} at or below its alert level`:"Nothing is running low"}</div></div></div>
+        <div class="lowl">${low.length?low.map(i=>{const t=totalOf(i.sku);return`<button class="lowr" data-sku="${esc(i.sku)}">
+            <div class="ithumb sm">${photo(i,true,"")}</div><div class="ln"><div class="nm">${esc(i.name)}</div>
+            <div class="sb">alert at ${num(i.reorder_point||0)}</div></div><div class="lq ${t?"":"z"}">${num(t)}</div></button>`}).join("")
+          :`<p class="empty">Every product is above its alert level.</p>`}</div>
+      </section>
+    </div>
+    <section class="card2 full">
+      <div class="ch"><div><div class="section-label">Where it lives</div>
+        <div class="ct">Pantry ${num(roomT("PAN"))} · Main storage ${num(roomT("MST"))}${unplaced?` · ${num(unplaced)} not placed`:""}</div></div>
+        <div class="hlg">${HEAT.map(h=>`<span><i style="background:${h.fill}${h.max===0?";box-shadow:inset 0 0 0 1px #D3D0D7":""}"></i>${h.label}</span>`).join("")}</div></div>
+      <div class="whgrid"><div class="maps">${heatPantry()}${heatMain()}</div>
+        <aside class="cellinfo" id="ci"></aside></div>
+    </section>
+    <section class="card2 full">
+      <div class="ch"><div><div class="section-label">Largest stocks</div><div class="ct">The eight products you have the most of</div></div></div>
+      <div class="meters">${top.map(({i,q})=>`<button class="mr" data-sku="${esc(i.sku)}"><div class="ithumb sm">${photo(i,true,"")}</div>
+        <div class="mn">${esc(i.name)}</div><div class="mb"><span style="width:${(q/(top[0].q||1)*100).toFixed(1)}%"></span></div>
+        <div class="mq">${num(q)}</div></button>`).join("")}</div>
+    </section>
+  </div>`;
+  drawDonut();
+  $$(".seg button[data-m]",m).forEach(b=>b.onclick=()=>{ovMode=b.dataset.m;
+    $$(".seg button[data-m]",m).forEach(x=>x.setAttribute("aria-pressed",String(x===b)));drawDonut()});
+  $$(".lowr,.mr",m).forEach(b=>b.onclick=()=>{const i=S.items.find(x=>x.sku===b.dataset.sku);if(i)openItem(i)});
+  $$(".heat .cell",m).forEach(g=>{g.onclick=()=>{ovCell=g.dataset.bin;paintCell()};
+    g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();g.onclick()}}});
+  if(!ovCell||!binOf(ovCell)){const best=S.bins.filter(b=>b.address!=="NOT-PLACED").map(b=>[b.id,binTotal(b.id)]).sort((a,b)=>b[1]-a[1])[0];ovCell=best?best[0]:null}
+  paintCell();
+}
+function paintCell(){
+  const ci=$("#ci");if(!ci)return;
+  $$(".heat .cell").forEach(g=>g.classList.toggle("sel",g.dataset.bin===ovCell));
+  const b=binOf(ovCell);if(!b){ci.innerHTML="";return}
+  const list=binItems(b.id),tot=list.reduce((a,x)=>a+x.q,0),r=roomOf(b.id);
+  ci.innerHTML=`<div class="cih"><div class="cic">${esc(b.address==="NOT-PLACED"?"Not placed":b.address)}</div>
+      <div class="ciw">${esc(r?r.name:"")}${b.address==="NOT-PLACED"?"":" · "+esc(drawerWords(b))}</div></div>
+    <div class="cit"><span>${num(tot)}</span> ${plural(tot,"item")} · ${num(list.length)} ${plural(list.length,"product")}</div>
+    <div class="cil">${list.length?list.map(x=>`<button class="cir" data-sku="${esc(x.i.sku)}"><div class="ithumb sm">${photo(x.i,true,"")}</div>
+      <div class="cn">${esc(x.i.name)}${Object.keys(x.sizes).length?`<div class="cs">${Object.entries(x.sizes).sort((a,c)=>SIZE_ORDER.indexOf(a[0])-SIZE_ORDER.indexOf(c[0])).map(([k,v])=>`${esc(k)} ${num(v)}`).join(" · ")}</div>`:""}</div>
+      <div class="cq">${num(x.q)}</div></button>`).join(""):`<p class="empty" style="padding:8px 0">Empty.</p>`}</div>`;
+  $$(".cir",ci).forEach(b2=>b2.onclick=()=>{const i=S.items.find(x=>x.sku===b2.dataset.sku);if(i)openItem(i)});
+}
+function heatCell(b,x,y,w,h,label){
+  const q=binTotal(b.id),hs=heatOf(q),np=b.address==="NOT-PLACED";
+  return`<g class="cell${q?"":" e"}" data-bin="${esc(b.id)}" tabindex="0" role="button" aria-label="${esc(label||b.address)}: ${num(q)} items">
+    <title>${esc(label||b.address)}: ${num(q)}</title>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${hs.fill}" ${q?"":`stroke="#D3D0D7"${np?' stroke-dasharray="3 3"':""}`}/>
+    <text x="${x+10}" y="${y+16}" class="hc" fill="${hs.ink}">${esc(np?"\u2014":b.address)}</text>
+    ${q?`<text x="${x+w-10}" y="${y+h-10}" class="hq" text-anchor="end" fill="${hs.ink}">${num(q)}</text>`:""}</g>`;
+}
+function heatPantry(){
+  const pan=S.units.filter(u=>u.room==="PAN"&&u.kind==="drawer_cabinet");if(!pan.length)return"";
+  const sides=[pan.filter(u=>Math.abs(u.rot_y||0)<.1).sort((a,b)=>a.pos_x-b.pos_x),pan.filter(u=>Math.abs(u.rot_y||0)>=.1).sort((a,b)=>b.pos_x-a.pos_x)];
+  const CW=104,CH=52,G=6;let out="",y0=14,W=0;
+  sides.forEach(units=>{if(!units.length)return;
+    const w=units.length*(CW+G)-G;W=Math.max(W,w);
+    out+=`<text x="0" y="${y0}" class="ht">${esc(units.map(u=>u.letter).join(" · "))} side</text>`;
+    out+=`<rect x="-5" y="${y0+8}" width="${w+10}" height="6" rx="2" fill="#E4E2E6"/>`;
+    units.forEach((u,ci)=>{const x=ci*(CW+G);
+      S.bins.filter(b=>b.unit_id===u.id).sort((a,b)=>a.row_index-b.row_index).forEach((b,ri)=>{
+        out+=heatCell(b,x,y0+20+ri*(CH+G),CW,CH,`${b.address}, Storage ${u.letter}`)});
+      out+=`<text x="${x+CW/2}" y="${y0+20+3*(CH+G)+10}" class="hl" text-anchor="middle">Storage ${esc(u.letter)}</text>`});
+    y0+=20+3*(CH+G)+40});
+  return`<div class="hm"><div class="hmt">Pantry island</div><svg class="heat" viewBox="-6 0 ${W+12} ${y0-20}">${out}</svg></div>`;
+}
+function heatMain(){
+  const units=S.units.filter(u=>u.room==="MST").sort((a,b)=>(a.letter==="NP")-(b.letter==="NP")||String(a.letter).localeCompare(String(b.letter),undefined,{numeric:true}));
+  if(!units.length)return"";
+  const CW=66,CH=40,G=6,maxR=Math.max(...units.map(u=>u.rows||1));let out="";
+  units.forEach((u,ci)=>{const x=ci*(CW+G);
+    const bs=S.bins.filter(b=>b.unit_id===u.id).sort((a,b)=>b.row_index-a.row_index);
+    bs.forEach((b,k)=>{out+=heatCell(b,x,(maxR-bs.length+k)*(CH+G),CW,CH,u.letter==="NP"?"Not placed yet":`${b.address}, Rack ${u.letter}`)});
+    out+=`<text x="${x+CW/2}" y="${maxR*(CH+G)+12}" class="hl" text-anchor="middle">${esc(u.letter==="NP"?"Not placed":"Rack "+u.letter)}</text>`});
+  const W=units.length*(CW+G)-G;
+  return`<div class="hm"><div class="hmt">Main storage room</div><svg class="heat" viewBox="-4 -2 ${W+8} ${maxR*(CH+G)+20}">${out}</svg></div>`;
+}
+function drawDonut(){
+  const svg=$("#donut"),lg=$("#lg"),dc=$("#dc");if(!svg)return;
+  const items=S.items.filter(i=>i.is_active!==false);
+  const data=S.cats.map(c=>{const its=items.filter(i=>i.category_id===c.id);
+    return{c,v:ovMode==="units"?its.reduce((a,i)=>a+totalOf(i.sku),0):its.filter(i=>totalOf(i.sku)>0).length}}).filter(d=>d.v>0);
+  const total=data.reduce((a,d)=>a+d.v,0)||1;
+  const R=110,r=70,cx=120,cy=120,gap=.012;
+  const pt=(a,rad)=>[cx+rad*Math.sin(a),cy-rad*Math.cos(a)];
+  let a0=0,paths="";
+  data.forEach((d,k)=>{
+    const sweep=d.v/total*Math.PI*2,s=a0+(data.length>1?gap:0),e=a0+sweep-(data.length>1?gap:0);a0+=sweep;
+    const big=e-s>Math.PI?1:0,[x1,y1]=pt(s,R),[x2,y2]=pt(e,R),[x3,y3]=pt(e,r),[x4,y4]=pt(s,r);
+    const dPath=data.length===1?`M${cx} ${cy-R}A${R} ${R} 0 1 1 ${cx-.01} ${cy-R}L${cx-.01} ${cy-r}A${r} ${r} 0 1 0 ${cx} ${cy-r}Z`
+      :`M${x1} ${y1}A${R} ${R} 0 ${big} 1 ${x2} ${y2}L${x3} ${y3}A${r} ${r} 0 ${big} 0 ${x4} ${y4}Z`;
+    paths+=`<path class="sl" data-k="${k}" d="${dPath}" fill="${d.c.color_hex}" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"><title>${esc(d.c.name)}: ${num(d.v)}</title></path>`;
+  });
+  svg.innerHTML=paths;
+  svg.setAttribute("aria-label",`${ovMode==="units"?"Items":"Products"} by category: `+data.map(d=>`${d.c.name} ${num(d.v)}`).join(", "));
+  const pct=v=>{const p=v/total*100;return p<1?"<1%":Math.round(p)+"%"};
+  const center=k=>{const d=k==null?null:data[k];
+    dc.innerHTML=d?`<div class="dv">${num(d.v)}</div><div class="dl">${esc(d.c.name)} · ${pct(d.v)}</div>`
+      :`<div class="dv">${num(total)}</div><div class="dl">${ovMode==="units"?"items":"products in stock"}</div>`};
+  lg.innerHTML=data.map((d,k)=>`<div class="lr" data-k="${k}"><i style="background:${d.c.color_hex}"></i><span class="ln">${esc(d.c.name)}</span>
+    <span class="lv">${num(d.v)}</span><span class="lp">${pct(d.v)}</span></div>`).join("");
+  const hi=k=>{$$(".sl",svg).forEach(p=>p.classList.toggle("dim",k!=null&&+p.dataset.k!==k));
+    $$(".lr",lg).forEach(p=>p.classList.toggle("dim",k!=null&&+p.dataset.k!==k));center(k)};
+  $$(".sl",svg).forEach(p=>{p.onmouseenter=()=>hi(+p.dataset.k);p.onmouseleave=()=>hi(null)});
+  $$(".lr",lg).forEach(p=>{p.onmouseenter=()=>hi(+p.dataset.k);p.onmouseleave=()=>hi(null)});
+  center(null);
+}
+
+/* ---------- items ---------- */
+function filtered(){
+  const q=S.q.trim().toLowerCase();
+  let out=S.items.filter(i=>{
+    if(i.is_active===false)return false;
+    if(q){const c=catOf(i).name.toLowerCase();
+      if(!(i.name.toLowerCase().includes(q)||String(i.sku).toLowerCase().includes(q)||c.includes(q)||String(i.color_name||"").toLowerCase().includes(q)))return false}
+    if(S.filters.cat&&i.category_id!==S.filters.cat)return false;
+    if(S.filters.loc){if(!placesOf(i.sku).some(p=>{const r=roomOf(p.bin.id);return r&&r.code===S.filters.loc}))return false}
+    if(S.filters.low){if(stateOf(i)==="ok")return false}
+    return true;
+  });
+  const{key,dir}=S.sort;
+  out.sort((a,b)=>{
+    let x,y;
+    if(key==="qty"){x=totalOf(a.sku);y=totalOf(b.sku)}
+    else if(key==="cat"){x=catOf(a).name;y=catOf(b).name}
+    else{x=a[key]??"";y=b[key]??""}
+    return (typeof x==="number"?x-y:String(x).localeCompare(String(y)))*dir;
+  });
+  return out;
+}
+function pillFor(c){const t=readable(c.color_hex);return`<span class="pill" style="background:${pillFill(c.color_hex)};color:${t}">${esc(c.name)}</span>`}
+const photo=(i,small,empty)=>i.photo_url?`<img src="${esc(photoSrc(i,small))}" alt="${esc(i.name)}" loading="lazy">`:`<span class="nophoto">${empty||"No photo yet"}</span>`;
+const placeName=b=>b.address==="NOT-PLACED"?"Not placed":b.address;
+function whereSummary(sku){
+  const pl=placesOf(sku);
+  if(!pl.length)return'<span class="wroom">none on hand</span>';
+  if(pl.length===1){const b=pl[0].bin,np=b.address==="NOT-PLACED";
+    return`<span class="chip${np?" np":""}">${esc(placeName(b))}</span>${np?"":`<span class="wroom">${esc(roomOf(b.id)?.name||"")}</span>`}`}
+  return`<span class="chip multi">${pl.length} places</span><span class="wroom">${esc(roomsOf(sku).map(r=>r.room.name).join(" + "))}</span>`;
+}
+function sizeLine(i){
+  const sz=sizesOf(i);if(!sz.length)return"";
+  return sz.map(s=>`${esc(s)} <b>${num(totalOf(i.sku,s))}</b>`).join('<span class="sep">·</span>');
+}
+let itemsMode=(()=>{try{return localStorage.getItem("nuq.itemsMode")||"list"}catch{return"list"}})();
+
+function viewItems(m){
+  m.innerHTML=`<div class="page wide">
+    <h1>Items</h1>
+    <p class="sub">Every item with its total. Open one to see each drawer and shelf it sits in.</p>
+    <div class="toolbar">
+      <input class="filter" id="f-q" type="search" placeholder="Search" value="${esc(S.q)}" style="width:200px">
+      <select class="filter" id="f-cat"><option value="">All categories</option>${S.cats.map(c=>`<option value="${esc(c.id)}"${S.filters.cat===c.id?" selected":""}>${esc(c.name)}</option>`).join("")}</select>
+      <select class="filter" id="f-loc"><option value="">Both rooms</option>${S.locs.map(l=>`<option value="${esc(l.code)}"${S.filters.loc===l.code?" selected":""}>${esc(l.name)}</option>`).join("")}</select>
+      <label style="display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink2)"><input type="checkbox" id="f-low"${S.filters.low?" checked":""}> Running low</label>
+      <div class="grow"></div>
+      <div class="seg" role="group" aria-label="View">
+        <button data-mode="list" aria-pressed="${itemsMode==="list"}">List</button>
+        <button data-mode="shop" aria-pressed="${itemsMode==="shop"}">Shop</button>
+      </div>
+    </div>
+    <div id="list"></div>
+  </div>`;
+  $("#f-q").oninput=e=>{S.q=e.target.value;$("#gs").value=e.target.value;paintList()};
+  $("#f-cat").onchange=e=>{S.filters.cat=e.target.value;paintList()};
+  $("#f-loc").onchange=e=>{S.filters.loc=e.target.value;paintList()};
+  $("#f-low").onchange=e=>{S.filters.low=e.target.checked;paintList()};
+  $$(".seg button",m).forEach(b=>b.onclick=()=>{
+    itemsMode=b.dataset.mode;try{localStorage.setItem("nuq.itemsMode",itemsMode)}catch{}
+    $$(".seg button",m).forEach(x=>x.setAttribute("aria-pressed",String(x===b)));paintList()});
+  paintList();
+}
+function paintList(){
+  const host=$("#list");if(!host)return;
+  const rows=filtered();host.innerHTML="";
+  if(!rows.length){host.append(el("p","empty","Nothing matches that."));return}
+  if(itemsMode==="shop"){
+    const g=el("div","shop");
+    rows.forEach(i=>{
+      const c=catOf(i),t=totalOf(i.sku),st=stateOf(i),pl=placesOf(i.sku),sz=sizesOf(i);
+      const card=el("div","sc");card.tabIndex=0;card.setAttribute("role","link");card.setAttribute("aria-label",i.name);
+      const where=pl.length>1?`In ${pl.length} places · ${esc(roomsOf(i.sku).map(r=>r.room.name).join(" + "))}`
+        :pl.length?(pl[0].bin.address==="NOT-PLACED"?"Shelf not recorded yet":`${esc(roomOf(pl[0].bin.id)?.name||"")} · ${esc(pl[0].bin.address)}`):"None on hand";
+      card.innerHTML=`<div class="sq">${photo(i,true)}
+          ${st!=="ok"?`<span class="flag ${st} fpos">${st==="out"?"Out of stock":"Running low"}</span>`:""}
+          <div class="ov">
+            <div class="r1"><span class="lbl">In stock</span><span class="stk">${num(t)}</span></div>
+            ${sz.length?`<div class="szl">${sizeLine(i)}</div>`:""}
+            <div class="wl">${where}</div>
+            ${S.writable&&t>0?`<button class="btn-primary qa">Take out</button>`:""}
+          </div>
+        </div>
+        <div class="meta"><div class="nm">${esc(i.name)}</div>
+          <div class="ln2"><span class="cat">${esc(c.name)}${sz.length?` · ${sz.length} sizes`:""}</span><span class="q">${num(t)}</span></div></div>`;
+      card.onclick=e=>{if(e.target.closest(".qa")){e.stopPropagation();openFlow("withdraw",i);return}openItem(i)};
+      card.onkeydown=e=>{if(e.key==="Enter")openItem(i)};
+      g.append(card);
+    });
+    host.append(g);return;
+  }
+  const t=el("table");t.className="ilist";
+  const hd=(k,label,cls)=>`<th class="${cls||""} sortable" data-k="${k}">${label}${S.sort.key===k?(S.sort.dir>0?" ↑":" ↓"):""}</th>`;
+  t.innerHTML=`<thead><tr><th style="width:112px"></th>${hd("name","Item")}${hd("cat","Category","hide-sm")}
+    <th class="hide-sm">Where</th>${hd("qty","In stock","num")}<th style="width:110px"></th></tr></thead>`;
+  const tb=el("tbody");
+  rows.forEach(i=>{
+    const c=catOf(i),tot=totalOf(i.sku),st=stateOf(i),sz=sizesOf(i);
+    const tr=el("tr");
+    tr.innerHTML=`<td><div class="ithumb">${photo(i,true,"—")}</div></td>
+      <td><div class="iname2">${esc(i.name)}</div>
+        <div class="isub">${esc(i.sku)}${i.color_name?` <span class="dot">·</span> <span class="swatch" style="background:${esc(i.color_hex)}"></span>${esc(i.color_name)}`:""}</div>
+        ${sz.length?`<div class="szl inl">${sizeLine(i)}</div>`:""}</td>
+      <td class="hide-sm">${pillFor(c)}</td>
+      <td class="hide-sm"><div class="wsum">${whereSummary(i.sku)}</div></td>
+      <td class="bigq">${num(tot)}</td>
+      <td>${st!=="ok"?`<span class="flag ${st}">${st==="out"?"Out":"Running low"}</span>`:""}</td>`;
+    tr.onclick=()=>openItem(i);tb.append(tr);
+  });
+  t.append(tb);host.append(t);
+  $$("thead th.sortable",t).forEach(th=>th.onclick=()=>{
+    const k=th.dataset.k;S.sort.dir=S.sort.key===k?-S.sort.dir:1;S.sort.key=k;paintList()});
+}
+
+/* ---------- one item, its own page ---------- */
+function openItem(i){S.itemSku=i.sku;S.itemSize=null;closeAll();if(window.hideBinPanel&&S.view==="map")window.hideBinPanel();go("item");window.scrollTo(0,0)}
+function showInMap(binId){S.pendingBin=binId;go("map")}
+function drawerWords(b){
+  const u=byId(S.units,b.unit_id);
+  if(b.address==="NOT-PLACED")return"No shelf recorded yet";
+  if(u&&u.kind==="drawer_cabinet")return`Storage ${u.letter} · ${["top","middle","bottom"][b.row_index]||""} drawer`;
+  return u?u.name:"";
+}
+function pantrySvg(sku,size){
+  const pan=S.units.filter(u=>u.room==="PAN"&&u.kind==="drawer_cabinet");
+  if(!pan.length)return"";
+  const has=new Map(placesOf(sku,size).map(p=>[p.bin.id,p.qty]));
+  if(!pan.some(u=>S.bins.some(b=>b.unit_id===u.id&&has.has(b.id))))return"";
+  const sideA=pan.filter(u=>Math.abs(u.rot_y||0)<.1).sort((a,b)=>a.pos_x-b.pos_x);
+  const sideB=pan.filter(u=>Math.abs(u.rot_y||0)>=.1).sort((a,b)=>b.pos_x-a.pos_x);
+  const CW=112,CH=38,G=8;let out="",y0=16,W=0;
+  [sideA,sideB].forEach(units=>{
+    if(!units.length)return;
+    const w=units.length*(CW+G)-G;W=Math.max(W,w);
+    out+=`<text x="0" y="${y0}" class="et">${esc(units.map(u=>u.letter).join(" · ").toUpperCase())} SIDE</text>`;
+    out+=`<rect x="-6" y="${y0+8}" width="${w+12}" height="7" rx="2" fill="#E4E2E6"/>`;
+    units.forEach((u,ci)=>{
+      const x=ci*(CW+G);
+      const bs=S.bins.filter(b=>b.unit_id===u.id).sort((a,b)=>a.row_index-b.row_index);
+      bs.forEach((b,ri)=>{
+        const y=y0+20+ri*(CH+5),q=has.get(b.id);
+        out+=`<g class="cell${q?" on":""}" data-bin="${esc(b.id)}"><rect x="${x}" y="${y}" width="${CW}" height="${CH}" rx="4"/>
+          <text x="${x+11}" y="${y+CH/2+4}" class="ec">${esc(b.address)}</text>
+          ${q?`<text x="${x+CW-11}" y="${y+CH/2+4}" class="eq" text-anchor="end">${num(q)}</text>`:""}</g>`;
+      });
+      out+=`<text x="${x+CW/2}" y="${y0+20+bs.length*(CH+5)+12}" class="el" text-anchor="middle">Storage ${esc(u.letter)}</text>`;
+    });
+    y0+=20+3*(CH+5)+44;
+  });
+  return`<div class="elev"><div class="section-label">Pantry island</div>
+    <svg viewBox="-8 0 ${W+16} ${y0-24}" role="img" aria-label="Pantry island drawers">${out}</svg></div>`;
+}
+function mainSvg(sku,size){
+  const units=S.units.filter(u=>u.room==="MST").sort((a,b)=>(a.letter==="NP")-(b.letter==="NP")||String(a.letter).localeCompare(String(b.letter),undefined,{numeric:true}));
+  const has=new Map(placesOf(sku,size).map(p=>[p.bin.id,p.qty]));
+  if(!units.some(u=>S.bins.some(b=>b.unit_id===u.id&&has.has(b.id))))return"";
+  const CW=58,CH=24,G=8,maxR=Math.max(...units.map(u=>u.rows||1));let out="";
+  units.forEach((u,ci)=>{
+    const x=ci*(CW+G);
+    const bs=S.bins.filter(b=>b.unit_id===u.id).sort((a,b)=>b.row_index-a.row_index);
+    bs.forEach((b,k)=>{
+      const y=(maxR-bs.length+k)*(CH+4),q=has.get(b.id),np=b.address==="NOT-PLACED";
+      out+=`<g class="cell${q?" on":""}${np?" np":""}" data-bin="${esc(b.id)}"><rect x="${x}" y="${y}" width="${CW}" height="${CH}" rx="3"/>
+        <text x="${x+CW/2}" y="${y+CH/2+4}" class="${q?"eq":"ec"}" text-anchor="middle">${q?num(q):esc(np?"—":b.address)}</text></g>`;
+    });
+    out+=`<text x="${x+CW/2}" y="${maxR*(CH+4)+12}" class="el" text-anchor="middle">${esc(u.letter==="NP"?"Not placed":"Rack "+u.letter)}</text>`;
+  });
+  const W=units.length*(CW+G)-G;
+  return`<div class="elev"><div class="section-label">Main storage room</div>
+    <svg viewBox="-4 -4 ${W+8} ${maxR*(CH+4)+24}" role="img" aria-label="Main storage racks">${out}</svg></div>`;
+}
+function viewItem(m){
+  const i=S.items.find(x=>x.sku===S.itemSku);
+  if(!i){go("items");return}
+  const sz=sizesOf(i);
+  if(S.itemSize&&!sz.includes(S.itemSize))S.itemSize=null;
+  const size=sz.length?(S.itemSize||undefined):undefined;
+  const c=catOf(i),tot=totalOf(i.sku),shown=totalOf(i.sku,size),st=stateOf(i);
+  const rooms=roomsOf(i.sku,size),places=placesOf(i.sku,size);
+  const canStep=S.writable&&(!sz.length||!!S.itemSize);
+  m.innerHTML=`<div class="page wide">
+    <button class="back" id="bk">← All items</button>
+    <div class="ip">
+      <div class="hero">${photo(i,false)}</div>
+      <div>
+        ${pillFor(c)}
+        <h1>${esc(i.name)}</h1>
+        <div class="isub">${esc(i.sku)}${i.color_name?` <span class="dot">·</span> <span class="swatch" style="background:${esc(i.color_hex)}"></span>${esc(i.color_name)}`:""}</div>
+        <div class="stock"><span class="n">${num(tot)}</span><span class="u">${esc(i.unit_label||"pcs")} in stock</span>
+          ${st!=="ok"?`<span class="flag ${st}">${st==="out"?"Out of stock":"Running low"}</span>`:""}</div>
+        ${i.reorder_point?`<div class="hint">Flags as running low at ${num(i.reorder_point)} or fewer.</div>`:""}
+        ${sz.length?`<div class="section-label" style="margin-top:26px">Sizes</div>
+          <div class="sizes"><button data-s="" aria-pressed="${!S.itemSize}">All<span>${num(tot)}</span></button>
+          ${sz.map(s=>`<button data-s="${esc(s)}" aria-pressed="${S.itemSize===s}">${esc(s)}<span>${num(totalOf(i.sku,s))}</span></button>`).join("")}</div>`:""}
+        ${S.writable?`<div class="actions"><button class="btn-primary" id="to"${tot>0?"":" disabled"}>Take out</button><button class="btn-quiet" id="ad">Add stock</button></div>`:`<div style="height:28px"></div>`}
+        <div class="section-label">Where it is${S.itemSize?` · size ${esc(S.itemSize)}`:""}${places.length>1?` · ${places.length} places`:""}</div>
+        <div id="wh"></div>
+        ${sz.length&&!S.itemSize&&S.writable?`<p class="hint" style="margin-top:10px">Pick a size above to adjust a count with the plus and minus buttons.</p>`:""}
+        ${pantrySvg(i.sku,size)}${mainSvg(i.sku,size)}
+      </div>
+    </div>
+    <div class="section-label" style="margin-top:64px">History</div>
+    <div class="timeline" id="hist" style="max-width:720px"></div>
+  </div>`;
+  $("#bk").onclick=()=>go("items");
+  $$(".sizes button",m).forEach(b=>b.onclick=()=>{S.itemSize=b.dataset.s||null;viewItem(m)});
+  if(S.writable){
+    $("#to").onclick=()=>openFlow("withdraw",i,null,S.itemSize);
+    $("#ad").onclick=()=>openFlow("receive",i,null,S.itemSize);
+  }
+  const W=$("#wh");
+  if(!places.length)W.append(el("div","where2 empty-box","Nothing on hand right now."));
+  rooms.forEach(rm=>{
+    const box=el("div","where2");
+    const head=el("div","rh");
+    head.innerHTML=`<span class="rn">${esc(rm.room.name)}</span><span class="rq">${num(rm.qty)}</span>`;
+    box.append(head);
+    rm.places.forEach(p=>{
+      const r=el("div","r");
+      const np=p.bin.address==="NOT-PLACED";
+      const sizesHere=!S.itemSize&&sz.length?Object.entries(p.sizes).sort((a,b)=>SIZE_ORDER.indexOf(a[0])-SIZE_ORDER.indexOf(b[0]))
+        .map(([k,v])=>`${esc(k)} <b>${num(v)}</b>`).join('<span class="sep">·</span>'):"";
+      r.innerHTML=`<div class="code${np?" npc":""}">${esc(np?"—":p.bin.address)}</div>
+        <div class="wh">${esc(drawerWords(p.bin))}${sizesHere?`<div class="szl">${sizesHere}</div>`:""}
+          ${np?"":`<a href="#" data-bin="${esc(p.bin.id)}" class="hide-sm">Show in map</a>`}</div>`;
+      if(canStep){
+        const stp=el("div","stepper");
+        const mi=el("button",null,"−"),v=el("div","v",num(p.qty)),pl=el("button",null,"+");
+        mi.setAttribute("aria-label","Take one out");pl.setAttribute("aria-label","Add one");
+        const step=async d=>{try{await commit({sku:i.sku,size:S.itemSize||null,kind:d<0?"withdraw":"receive",quantity:1,
+            from_bin_id:d<0?p.bin.id:null,to_bin_id:d<0?null:p.bin.id,actor_name:"Quick change",
+            reason:d<0?"Other":"Added",note:""});render();refreshScene()}catch(e){toast(e.message)}};
+        mi.onclick=()=>step(-1);pl.onclick=()=>step(1);stp.append(mi,v,pl);r.append(stp);
+      }else r.append(el("div","qn",num(p.qty)));
+      box.append(r);
+    });
+    W.append(box);
+  });
+  $$("a[data-bin]",m).forEach(a=>a.onclick=e=>{e.preventDefault();showInMap(a.dataset.bin)});
+  $$(".elev .cell",m).forEach(g=>g.onclick=()=>{if(window.innerWidth>860)showInMap(g.dataset.bin)});
+  const H=$("#hist");
+  const hist=S.recent.filter(x=>x.sku===i.sku).slice(0,25);
+  if(!hist.length)H.append(el("p","empty","No history yet."));
+  hist.forEach(mv=>{const t=el("div","tl");
+    t.innerHTML=`<div class="dot"></div><div class="b">${esc(describe(mv))}<div class="t">${esc(ago(mv.seq))}${mv.reason?" · "+esc(mv.reason):""}</div></div>`;
+    H.append(t)});
+}
+
+/* ---------- take out / add ---------- */
+const PURPOSES=["Campus tour","College fair","School visit","Open day / Visit day",
+  "Admitted-student event","Counselor gift","VIP / Guest gift","Staff use",
+  "Social media giveaway","Other"];
+function openFlow(kind,preItem,preBin,preSize){
+  const out=kind==="withdraw",title=out?"Take out":"Add stock";
+  const f={item:preItem||null,size:preSize||null,room:null,bin:preBin||null,qty:"1",who:"",why:"",err:"",q:""};
+  try{f.who=localStorage.getItem("nuq.who")||""}catch{}
+  const natural=(a,b)=>(a.address==="NOT-PLACED")-(b.address==="NOT-PLACED")||a.address.localeCompare(b.address,undefined,{numeric:true});
+  const sizeArg=()=>f.item&&sizesOf(f.item).length?(f.size||undefined):undefined;
+  function choices(){
+    const it=f.item,size=sizeArg();
+    const rows=S.bins.filter(b=>roomOf(b.id)?.code===f.room).map(b=>({bin:b,q:qtyAt(it.sku,b.id,size)}));
+    if(out)return rows.filter(r=>r.q>0).sort((a,b)=>b.q-a.q);
+    return rows.sort((a,b)=>(b.q>0)-(a.q>0)||b.q-a.q||natural(a.bin,b.bin));
+  }
+  function settle(){
+    const it=f.item;if(!it)return;
+    const sz=sizesOf(it);
+    if(!sz.length)f.size=null;
+    else{
+      if(f.size&&!sz.includes(f.size))f.size=null;
+      if(!f.size&&out){const live=sz.filter(x=>totalOf(it.sku,x)>0);if(live.length===1)f.size=live[0]}
+    }
+    if(f.bin){const r=roomOf(f.bin);if(r)f.room=r.code}
+    const size=sizeArg();
+    const rooms=out?roomsOf(it.sku,size).filter(r=>r.qty>0).map(r=>r.room.code):S.locs.map(l=>l.code);
+    if(!f.room||!rooms.includes(f.room)){
+      if(out){const best=roomsOf(it.sku,size).sort((a,b)=>b.qty-a.qty)[0];f.room=best?best.room.code:null}
+      else{const have=roomsOf(it.sku,size).sort((a,b)=>b.qty-a.qty)[0];f.room=have?have.room.code:(S.locs[0]?.code||null)}
+    }
+    const opts=f.room?choices():[];
+    if(!f.bin||!opts.some(o=>o.bin.id===f.bin))f.bin=opts[0]?opts[0].bin.id:null;
+  }
+  const optLabel=(b,q)=>{
+    if(b.address==="NOT-PLACED")return`Not placed yet${q?` · ${num(q)} here`:""}`;
+    return`${b.address} · ${drawerWords(b)}${q?` · ${num(q)} here`:""}`;
+  };
+  openModal(m=>{
+    const paint=()=>{
+      settle();
+      const it=f.item,sz=it?sizesOf(it):[],size=sizeArg();
+      let body="";
+      if(!it){
+        body=`<div class="field"><label for="pk">Which item?</label>
+          <input id="pk" type="search" placeholder="Start typing a name" autocomplete="off" value="${esc(f.q)}"></div>
+          <div class="pickers" id="pl"></div>`;
+      }else{
+        const opts=f.room?choices():[];
+        const here=f.bin?qtyAt(it.sku,f.bin,size):0;
+        body=`<div class="fitem"><div class="ithumb sm">${photo(it,true,"")}</div>
+            <div class="fi"><div class="fn">${esc(it.name)}</div><div class="fs">${num(totalOf(it.sku))} in stock</div></div>
+            <button id="chg" class="link">Change</button></div>
+          ${sz.length?`<div class="field"><label>Size</label><div class="szpick">${sz.map(x=>{const q=totalOf(it.sku,x);
+              return`<button data-s="${esc(x)}" aria-pressed="${f.size===x}"${out&&!q?" disabled":""}>${esc(x)}<span>${num(q)}</span></button>`}).join("")}</div></div>`:""}
+          <div class="field"><label>${out?"Taking it from":"Putting it in"}</label>
+            <div class="seg wide">${S.locs.map(l=>{const q=roomsOf(it.sku,size).find(r=>r.room.code===l.code)?.qty||0;
+              const dis=out&&!q;return`<button data-room="${esc(l.code)}" aria-pressed="${f.room===l.code}"${dis?" disabled":""}>${esc(l.name)}${q?`<span>${num(q)}</span>`:""}</button>`}).join("")}</div></div>
+          <div class="field"><label for="bn">${f.room==="PAN"?"Which drawer":"Which shelf"}</label>
+            ${opts.length?`<select id="bn">${opts.map(o=>`<option value="${esc(o.bin.id)}"${o.bin.id===f.bin?" selected":""}>${esc(optLabel(o.bin,o.q))}</option>`).join("")}</select>`
+              :`<div class="hint" style="margin:0">${out?"Nothing of this"+(f.size?" size":"")+" in this room.":"No shelves set up in this room."}</div>`}
+            ${out&&f.bin?`<div class="hint">${num(here)} in ${esc(binOf(f.bin)?.address==="NOT-PLACED"?"the not-placed pile":binOf(f.bin)?.address)}${f.size?` in size ${esc(f.size)}`:""}.</div>`:""}</div>
+          <div class="field"><label for="qt">How many?</label><input id="qt" type="number" min="1" step="1" value="${esc(f.qty)}"></div>
+          <div class="field"><label for="wh">Who ${out?"is taking it":"is adding it"}?</label>
+            <input id="wh" type="text" placeholder="Your name" autocomplete="off" value="${esc(f.who)}"></div>
+          <div class="field"><label for="rs">What for?</label>
+            ${out?`<select id="rs"><option value="">Choose a purpose</option>${PURPOSES.map(x=>`<option${f.why===x?" selected":""}>${esc(x)}</option>`).join("")}</select>`
+                 :`<input id="rs" type="text" placeholder="New delivery" value="${esc(f.why)}">`}</div>`;
+      }
+      m.innerHTML=`<div class="m-head"><h2>${title}</h2><button class="x" aria-label="Close">✕</button></div>
+        <div class="m-body">${f.err?`<div class="err">${esc(f.err)}</div>`:""}${body}</div>
+        <div class="m-foot"><div class="grow"></div>
+          <button class="btn-quiet" id="cx">Cancel</button>
+          <button class="btn-primary" id="ok"${it&&f.bin?"":" disabled"}>${title}</button></div>`;
+      $(".x",m).onclick=closeAll;$("#cx",m).onclick=closeAll;
+      if(!it){
+        const inp=$("#pk",m);inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length);
+        const list=()=>{
+          f.q=inp.value;const q=f.q.trim().toLowerCase();
+          const pool=S.items.filter(i=>i.is_active!==false&&(!q||i.name.toLowerCase().includes(q)||String(i.sku).toLowerCase().includes(q)))
+            .filter(i=>out?totalOf(i.sku)>0:true).slice(0,40);
+          const pl=$("#pl",m);pl.innerHTML="";
+          if(!pool.length){pl.append(el("div","pick",out?"Nothing in stock matches that.":"No match."));return}
+          pool.forEach(i=>{
+            const p=el("div","pick");
+            const n=placesOf(i.sku).length;
+            p.innerHTML=`<div class="ithumb sm">${photo(i,true,"")}</div>
+              <span class="nm">${esc(i.name)}<br><span style="color:var(--ink3);font-size:12px">${n>1?`${n} places`:esc(placesOf(i.sku)[0]?placeName(placesOf(i.sku)[0].bin):"none on hand")}${sizesOf(i).length?` · ${sizesOf(i).length} sizes`:""}</span></span>
+              <span class="qt">${num(totalOf(i.sku))}</span>`;
+            p.onclick=()=>{f.item=i;f.err="";f.bin=null;f.room=null;paint()};pl.append(p);
+          });
+        };
+        inp.oninput=list;list();
+        inp.onkeydown=e=>{if(e.key==="Enter"){const p=$(".pick",m);if(p)p.click()}};
+        return;
+      }
+      $("#chg",m).onclick=()=>{f.item=null;f.bin=null;f.room=null;f.size=null;paint()};
+      $$(".szpick button",m).forEach(b=>b.onclick=()=>{f.size=b.dataset.s;f.bin=null;f.err="";paint()});
+      $$(".seg.wide button",m).forEach(b=>b.onclick=()=>{f.room=b.dataset.room;f.bin=null;f.err="";paint()});
+      const bn=$("#bn",m);if(bn)bn.onchange=()=>{f.bin=bn.value;paint()};
+      const qt=$("#qt",m),wh=$("#wh",m),rs=$("#rs",m);
+      qt.oninput=()=>f.qty=qt.value;wh.oninput=()=>f.who=wh.value;
+      rs.oninput=rs.onchange=()=>f.why=rs.value;
+      if(!f.err)qt.focus(),qt.select();
+      const submit=async()=>{
+        const n=parseInt(f.qty,10),who=f.who.trim(),why=f.why.trim();
+        if(sz.length&&!f.size){f.err="Pick a size.";return paint()}
+        if(!f.bin){f.err=out?"Pick the drawer or shelf it is coming from.":"Pick where it is going.";return paint()}
+        if(!(n>0)){f.err="Enter a number above zero.";return paint()}
+        if(!who){f.err="Add your name, so the history makes sense later.";return paint()}
+        if(out&&!why){f.err="Pick what it is for, so the usage report adds up.";return paint()}
+        try{
+          await commit({sku:it.sku,size:f.size||null,kind,quantity:n,
+            from_bin_id:out?f.bin:null,to_bin_id:out?null:f.bin,
+            actor_name:who,reason:why||(out?"Taken out":"Added"),note:""});
+          try{localStorage.setItem("nuq.who",who)}catch{}
+          const last=S.recent[0],where=binOf(f.bin)?.address;
+          closeAll();render();refreshScene();
+          toast(`${out?"Took out":"Added"} ${num(n)} × ${it.name}${f.size?` (${f.size})`:""} ${out?"from":"to"} ${where==="NOT-PLACED"?"the not-placed pile":where}.`,
+            {label:"Undo",run:async()=>{try{await undo(last);toast("Undone.");render();refreshScene()}catch(e){toast(e.message)}}});
+        }catch(e){f.err=e.message;paint()}
+      };
+      $("#ok",m).onclick=submit;
+      m.onkeydown=e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"){e.preventDefault();submit()}};
+    };
+    paint();
+  });
+}
+
+/* ---------- count (stock take) ---------- */
+function viewCount(m){
+  let unitId=S.units[0]?.id||"";
+  m.innerHTML=`<div class="page">
+    <h1>Count</h1>
+    <p class="sub">Walk one rack or cabinet, shelf by shelf, and type what you actually see.</p>
+    <div class="toolbar"><select class="filter" id="cu">${S.units.map(u=>{
+      const r=S.locs.find(l=>l.code===u.room);
+      return `<option value="${esc(u.id)}">${esc(r?r.name:"")} · ${esc(u.name)}</option>`}).join("")}</select></div>
+    <div id="cl"></div></div>`;
+  const paint=()=>{
+    const host=$("#cl");host.innerHTML="";
+    const bins=S.bins.filter(b=>b.unit_id===unitId).sort((a,b)=>a.row_index-b.row_index);
+    bins.forEach(b=>{
+      const here=[];
+      for(const[k,v]of S.stock){const p=pkey(k);if(p.bin!==b.id||v<=0)continue;
+        const i=S.items.find(x=>x.sku===p.sku);if(i)here.push({i,q:v,size:p.size})}
+      here.sort((a,b2)=>a.i.name.localeCompare(b2.i.name)||SIZE_ORDER.indexOf(a.size)-SIZE_ORDER.indexOf(b2.size));
+      const box=el("div");box.style.cssText="border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin-bottom:14px";
+      box.innerHTML=`<div style="display:flex;align-items:baseline;gap:10px;margin-bottom:${here.length?"14px":"0"}">
+        <span class="mono" style="font-size:14px">${esc(b.address)}</span>
+        <span style="font-family:var(--font-ui);font-size:12px;color:var(--ink3)">${esc(byId(S.units,b.unit_id)?.name||"")}</span></div>`;
+      if(!here.length){box.insertAdjacentHTML("beforeend",'<p style="color:var(--ink3);font-size:13px;margin:0">Nothing recorded here.</p>')}
+      here.forEach(({i,q,size})=>{
+        const row=el("div","locrow");
+        row.innerHTML=`<div class="ithumb sm">${photo(i,true,"")}</div><div class="ad" style="font-family:var(--font-text);font-size:13px">${esc(i.name)}${size?` <span class="isize">${esc(size)}</span>`:""}
+          <small>system says ${num(q)}</small></div>`;
+        const inp=el("input");inp.type="number";inp.min="0";inp.step="1";inp.value=q;
+        inp.className="filter";inp.style.cssText="width:84px;text-align:right;font-family:var(--font-mono)";
+        const save=el("button","btn-quiet","Save");
+        save.onclick=async()=>{
+          const v=parseInt(inp.value,10);
+          if(!(v>=0))return toast("Enter a number, or 0 to clear it.");
+          if(v===q)return toast("That already matches.");
+          try{await commit({sku:i.sku,size:size||null,kind:"count",quantity:v,to_bin_id:b.id,from_bin_id:null,
+            actor_name:"Count",reason:`Counted at ${b.address}`,note:""});
+            toast(`${i.name}${size?` (${size})`:""}: ${num(q)} → ${num(v)}`);paint();refreshScene()}catch(e){toast(e.message)}
+        };
+        if(S.writable)row.append(inp,save);else row.append(el("div","ad",num(q)));
+        box.append(row);
+      });
+      host.append(box);
+    });
+  };
+  $("#cu").onchange=e=>{unitId=e.target.value;paint()};
+  paint();
+}
+
+/* ---------- spreadsheet import ---------- */
+async function sheetjs(){
+  if(window.XLSX)return window.XLSX;
+  try{
+    await new Promise((res,rej)=>{
+      const sc=document.createElement("script");
+      sc.src="vendor/xlsx.js";sc.onload=res;sc.onerror=()=>rej(new Error("load"));
+      document.head.append(sc);
+    });
+  }catch{return null}
+  return window.XLSX||null;
+}
+function parseCSV(txt){
+  const rows=[];let row=[],cur="",q=false;
+  for(let i=0;i<txt.length;i++){const c=txt[i];
+    if(q){if(c==='"'){if(txt[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}
+    else if(c==='"')q=true;
+    else if(c===","){row.push(cur);cur=""}
+    else if(c==="\n"){row.push(cur);rows.push(row);row=[];cur=""}
+    else if(c!=="\r")cur+=c}
+  if(cur||row.length){row.push(cur);rows.push(row)}
+  return rows.filter(r=>r.some(c=>String(c).trim()!==""));
+}
+const FIELDS=[["name","Item name",1],["sku","Code",0],["category","Category",0],["color_name","Colour",0],
+  ["color_hex","Colour hex",0],["photo_url","Photo URL",0],["size","Size",0]];
+function guess(headers,key){
+  const h=headers.map(x=>String(x).toLowerCase().trim());
+  const pats={name:["name","item","product","title","description"],sku:["sku","code","id","ref"],
+    category:["category","type","kind","group"],color_name:["colour","color"],color_hex:["hex","colour code","color code"],
+    photo_url:["photo","image","picture","url"],size:["size"],bin:["shelf","bin","drawer","location","place","address"],
+    qty:["qty","quantity","count","amount","stock","total","number"]};
+  for(const p of pats[key]||[]){const i=h.findIndex(x=>x===p);if(i>=0)return i}
+  for(const p of pats[key]||[]){const i=h.findIndex(x=>x.includes(p));if(i>=0)return i}
+  return -1;
+}
+/* Their scheme: a letter then a number is a Pantry shelf (C3); a number then a
+   letter is a Main storage shelf (4B). PAN-/MST- prefixes are accepted too. */
+const ADDR=/^(?:(PAN|MST)-)?(?:([A-Z])(\d{1,2})|(\d{1,2})([A-Z]))$/i;
+function addrParts(a){
+  const m=ADDR.exec(String(a).trim());if(!m)return null;
+  const pantry=!!m[2];
+  const room=(m[1]||(pantry?"PAN":"MST")).toUpperCase();
+  return{room,unit:(pantry?m[2]:m[4]).toUpperCase(),row:(pantry?+m[3]:m[5].toUpperCase().charCodeAt(0)-64),
+         label:(pantry?m[2]+m[3]:m[4]+m[5]).toUpperCase()};
+}
+function openImport(){
+  let rows=null,headers=[],map={},pairs=[{bin:-1,fixed:"",qty:-1}],stage=1,msg="";
+  openModal(m=>{
+    const paint=()=>{
+      if(stage===1){
+        m.innerHTML=`<div class="m-head"><h2>Import a spreadsheet</h2><button class="x" aria-label="Close">✕</button></div>
+          <div class="m-body">${msg?`<div class="err">${esc(msg)}</div>`:""}
+            <p style="font-family:var(--font-display);font-size:14px;line-height:1.6;color:var(--ink2);margin:0 0 20px">
+              Drop in an Excel file or a CSV. The first sheet is used. You'll map the columns next, and nothing is saved until you confirm.</p>
+            <div class="field"><input type="file" id="fl" accept=".xlsx,.xls,.csv,text/csv"></div>
+            <p class="hint">Re-importing a corrected sheet fixes the counts — it never adds them on top.</p></div>
+          <div class="m-foot"><div class="grow"></div><button class="btn-quiet" id="cx">Cancel</button></div>`;
+        $(".x",m).onclick=closeAll;$("#cx",m).onclick=closeAll;
+        $("#fl",m).onchange=async e=>{
+          const f=e.target.files[0];if(!f)return;
+          msg="";
+          try{
+            if(/\.csv$/i.test(f.name)){rows=parseCSV(await f.text())}
+            else{
+              const X=await sheetjs();
+              if(!X){msg="Couldn't load the Excel reader. Save the sheet as CSV and try again.";return paint()}
+              const wb=X.read(await f.arrayBuffer(),{type:"array"});
+              rows=X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,blankrows:false,defval:""});
+            }
+            if(!rows||rows.length<2){msg="That sheet looks empty.";return paint()}
+            headers=rows[0].map(x=>String(x));
+            FIELDS.forEach(([k])=>map[k]=guess(headers,k));
+            pairs=[{bin:guess(headers,"bin"),fixed:"",qty:guess(headers,"qty")}];
+            stage=2;paint();
+          }catch(err){msg="Couldn't read that file.";paint()}
+        };
+        return;
+      }
+      if(stage===2){
+        const opts=(sel)=>`<option value="-1">— none —</option>`+headers.map((h,i)=>`<option value="${i}"${i===sel?" selected":""}>${esc(h||"Column "+(i+1))}</option>`).join("");
+        m.innerHTML=`<div class="m-head"><h2>Match the columns</h2><button class="x" aria-label="Close">✕</button></div>
+          <div class="m-body">${msg?`<div class="err">${esc(msg)}</div>`:""}
+            ${FIELDS.map(([k,label,req])=>`<div class="field"><label>${label}${req?"":' <span style="color:var(--ink3)">(optional)</span>'}</label>
+              <select data-f="${k}">${opts(map[k])}</select></div>`).join("")}
+            <div class="section-label" style="margin-top:28px">Where the counts are</div>
+            <div id="pr"></div>
+            <button class="btn-quiet" id="addp" style="margin-top:12px">Add another count column</button>
+            <p class="hint" style="margin-top:14px">If your sheet has one column per room, add a pair for each and type its exact shelf, like C3 or 4B.</p>
+          </div>
+          <div class="m-foot"><div class="grow"></div><button class="btn-quiet" id="bk">Back</button><button class="btn-primary" id="nx">Preview</button></div>`;
+        $(".x",m).onclick=closeAll;
+        $$("select[data-f]",m).forEach(s=>s.onchange=()=>map[s.dataset.f]=+s.value);
+        const PR=$("#pr",m);
+        const paintPairs=()=>{
+          PR.innerHTML="";
+          pairs.forEach((p,idx)=>{
+            const d=el("div");d.style.cssText="border:1px solid var(--line);border-radius:7px;padding:14px;margin-bottom:10px";
+            d.innerHTML=`<div class="field" style="margin-bottom:12px"><label>Count column</label><select data-q="${idx}">${opts(p.qty)}</select></div>
+              <div class="field" style="margin-bottom:12px"><label>Shelf column</label><select data-b="${idx}">${opts(p.bin)}</select></div>
+              <div class="field" style="margin-bottom:0"><label>…or one fixed shelf for every row</label>
+                <input data-x="${idx}" type="text" placeholder="C3" value="${esc(p.fixed)}" style="font-family:var(--font-mono)"></div>
+              ${pairs.length>1?`<button data-rm="${idx}" style="font-family:var(--font-ui);font-size:12px;color:var(--err);margin-top:10px">Remove</button>`:""}`;
+            PR.append(d);
+          });
+          $$("[data-q]",PR).forEach(s=>s.onchange=()=>{pairs[+s.dataset.q].qty=+s.value});
+          $$("[data-b]",PR).forEach(s=>s.onchange=()=>{pairs[+s.dataset.b].bin=+s.value});
+          $$("[data-x]",PR).forEach(i=>i.oninput=()=>{pairs[+i.dataset.x].fixed=i.value.trim().toUpperCase()});
+          $$("[data-rm]",PR).forEach(b=>b.onclick=()=>{pairs.splice(+b.dataset.rm,1);paintPairs()});
+        };
+        paintPairs();
+        $("#addp",m).onclick=()=>{pairs.push({bin:-1,fixed:"",qty:-1});paintPairs()};
+        $("#bk",m).onclick=()=>{stage=1;paint()};
+        $("#nx",m).onclick=()=>{
+          if(map.name<0){msg="Pick the column holding the item name.";return paint()}
+          if(!pairs.some(p=>p.qty>=0)){msg="Pick at least one column holding the counts.";return paint()}
+          msg="";stage=3;paint();
+        };
+        return;
+      }
+      /* stage 3 — preview */
+      const plan=buildPlan(rows,headers,map,pairs);
+      m.innerHTML=`<div class="m-head"><h2>Preview</h2><button class="x" aria-label="Close">✕</button></div>
+        <div class="m-body">
+          ${plan.ok.length?`<div class="okmsg">${num(plan.ok.length)} ${plural(plan.ok.length,"row")} ready${plan.newBins.length?` · ${plan.newBins.length} new ${plural(plan.newBins.length,"shelf","shelves")} will be created`:""}${plan.newCats.length?` · ${plan.newCats.length} new ${plural(plan.newCats.length,"category","categories")}`:""}</div>`:""}
+          ${plan.bad.length?`<div class="err">${num(plan.bad.length)} ${plural(plan.bad.length,"row")} need${plan.bad.length===1?"s":""} a look — those are skipped</div>`:""}
+          ${plan.bad.length?`<div style="max-height:200px;overflow-y:auto;border:1px solid var(--line);border-radius:7px;margin-bottom:18px">
+            ${plan.bad.slice(0,60).map(b=>`<div style="padding:9px 12px;border-bottom:1px solid var(--line);font-size:12px">
+              <span class="mono" style="color:var(--ink3)">row ${b.row}</span> ${esc(b.why)}</div>`).join("")}</div>`:""}
+          ${plan.ok.length?`<div class="section-label">First few</div>
+            <div style="max-height:200px;overflow-y:auto;border:1px solid var(--line);border-radius:7px">
+            ${plan.ok.slice(0,40).map(r=>`<div style="padding:9px 12px;border-bottom:1px solid var(--line);font-size:12px;display:flex;gap:10px">
+              <span style="flex:1">${esc(r.name)}</span><span class="mono">${esc(r.addr)}</span><span class="mono">${num(r.qty)}</span></div>`).join("")}</div>`:""}
+        </div>
+        <div class="m-foot"><div class="grow"></div><button class="btn-quiet" id="bk2">Back</button>
+          <button class="btn-primary" id="go"${plan.ok.length?"":" disabled"}>Import ${num(plan.ok.length)} ${plural(plan.ok.length,"row")}</button></div>`;
+      $(".x",m).onclick=closeAll;$("#bk2",m).onclick=()=>{stage=2;paint()};
+      $("#go",m).onclick=async()=>{
+        const btn=$("#go",m);btn.disabled=true;btn.textContent="Importing…";
+        try{await runImport(plan);closeAll();render();refreshScene();
+          toast(`Imported ${num(plan.ok.length)} ${plural(plan.ok.length,"row")}.`)}
+        catch(e){msg=e.message;stage=3;paint()}
+      };
+    };
+    paint();
+  });
+}
+function buildPlan(rows,headers,map,pairs){
+  const ok=[],bad=[],newBins=new Map(),newCats=new Map(),seen=new Set();
+  const cell=(r,i)=>i>=0&&i<r.length?String(r[i]??"").trim():"";
+  const catByName=n=>S.cats.find(c=>c.name.toLowerCase()===n.toLowerCase());
+  const binByAddr=a=>S.bins.find(b=>b.address.toUpperCase()===a);
+  for(let i=1;i<rows.length;i++){
+    const r=rows[i],rn=i+1;
+    const name=cell(r,map.name);
+    if(!name){bad.push({row:rn,why:"no item name"});continue}
+    const catName=cell(r,map.category);
+    let catId=null;
+    if(catName){const c=catByName(catName);
+      if(c)catId=c.id; else{if(!newCats.has(catName.toLowerCase()))newCats.set(catName.toLowerCase(),catName);catId="new:"+catName.toLowerCase()}}
+    const sku=cell(r,map.sku)||("IMP-"+name.toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,40));
+    const rsize=cell(r,map.size).toUpperCase()||null;
+    for(const p of pairs){
+      if(p.qty<0)continue;
+      const raw=cell(r,p.qty);
+      if(raw==="")continue;                                  // blank is never zero
+      const qty=Number(String(raw).replace(/[, ]/g,""));
+      if(!Number.isFinite(qty)||qty<0){bad.push({row:rn,why:`"${raw}" isn't a number`});continue}
+      const addr=(p.fixed||cell(r,p.bin)).toUpperCase();
+      if(!addr){bad.push({row:rn,why:"no shelf given for a count"});continue}
+      const parts=addrParts(addr);
+      if(!parts){bad.push({row:rn,why:`"${addr}" isn't a shelf code like C3 or 4B`});continue}
+      const row1=parts.row;
+      if(row1<1||row1>30){bad.push({row:rn,why:`shelf ${addr} is out of range`});continue}
+      const dup=sku+"|"+addr+"|"+(rsize||"");
+      if(seen.has(dup)){bad.push({row:rn,why:`${sku}${rsize?" "+rsize:""} already counted at ${addr} in this sheet`});continue}
+      seen.add(dup);
+      const existing=binByAddr(parts.label);
+      if(!existing&&!newBins.has(parts.label))newBins.set(parts.label,{room:parts.room,letter:parts.unit,row:row1});
+      ok.push({row:rn,name,sku,catId,addr:parts.label,qty,
+        color_name:cell(r,map.color_name),color_hex:cell(r,map.color_hex),
+        photo_url:cell(r,map.photo_url),size:rsize});
+    }
+  }
+  return{ok,bad,newBins:[...newBins.entries()],newCats:[...newCats.values()]};
+}
+async function runImport(plan){
+  const PAL=["#475569","#1D4ED8","#854D0E","#BE123C","#9A3412","#0F766E","#0E7490","#3730A3","#166534","#765A00","#9D174D","#B91C1C","#315A6D","#4D651C"];
+  const cats=[...S.cats];
+  const idOf=new Map();
+  plan.newCats.forEach((nm,i)=>{
+    const id="c"+Date.now().toString(36)+i;
+    cats.push({id,name:nm,slug:nm.toLowerCase().replace(/[^a-z0-9]+/g,"-"),color_hex:PAL[(cats.length+i)%PAL.length],sort_order:cats.length+i});
+    idOf.set("new:"+nm.toLowerCase(),id);
+  });
+  const units=[...S.units],bins=[...S.bins];
+  plan.newBins.forEach(([addr,info],i)=>{
+    let u=units.find(x=>x.room===info.room&&x.letter===info.letter);
+    if(!u){
+      const sameRoom=units.filter(x=>x.room===info.room).length;
+      u={id:"u"+Date.now().toString(36)+i,room:info.room,letter:info.letter,
+         name:(info.room==="PAN"?"Shelf ":"Rack ")+info.letter,kind:"shelf_unit",rows:3,
+         pos_x:(info.room==="PAN"?-10.2:1.6)+sameRoom*2.8,pos_z:3.4,
+         width:2.4,height:3,depth:1};
+      units.push(u);
+    }
+    if(info.row>(u.rows||0))u.rows=info.row;
+    bins.push({id:"b"+Date.now().toString(36)+i,unit_id:u.id,label:addr,address:addr,
+      kind:"shelf",row_index:info.row-1,col_index:0,note:""});
+  });
+  const items=[...S.items];
+  plan.ok.forEach(r=>{
+    let it=items.find(x=>x.sku===r.sku);
+    const catId=r.catId&&String(r.catId).startsWith("new:")?idOf.get(r.catId):r.catId;
+    if(!it){
+      it={id:"i"+Math.random().toString(36).slice(2,10),sku:r.sku,name:r.name,
+        category_id:catId||cats[0]?.id,description:"",color_name:r.color_name||"",
+        color_hex:/^#[0-9a-f]{3,6}$/i.test(r.color_hex)?r.color_hex:"#8E8A94",
+        sizes:r.size?[r.size]:[],photo_url:/^https:\/\//i.test(r.photo_url)?r.photo_url:null,
+        reorder_point:5,unit_label:"pcs",is_active:true};
+      items.push(it);
+    }else{
+      it.name=r.name; if(catId)it.category_id=catId;
+      if(r.color_name)it.color_name=r.color_name;
+      if(/^#[0-9a-f]{3,6}$/i.test(r.color_hex))it.color_hex=r.color_hex;
+      if(/^https:\/\//i.test(r.photo_url))it.photo_url=r.photo_url;
+      if(r.size&&!(it.sizes||[]).includes(r.size))it.sizes=[...(it.sizes||[]),r.size]; it.is_active=true;
+    }
+  });
+  if(plan.newCats.length)await S.db.doc(DOC.cats).set({list:cats});
+  if(plan.newBins.length)await S.db.doc(DOC.rooms).set({locations:S.locs,units,bins});
+  await S.db.doc(DOC.items).set({list:items});
+  S.cats=cats;S.units=units;S.bins=bins;S.items=items;
+  const now=Date.now();
+  for(const[i,r]of plan.ok.entries()){
+    const bin=bins.find(b=>b.address.toUpperCase()===r.addr);
+    if(!bin)continue;
+    const m={sku:r.sku,...(r.size?{size:r.size}:{}),kind:"count",quantity:r.qty,to_bin_id:bin.id,from_bin_id:null,
+      actor_name:"Spreadsheet import",reason:"Imported count",note:"",seq:now+i,at:new Date(now+i).toISOString()};
+    await S.db.collection("ledger").add(m);
+    applyToStock(m,S.stock);
+    S.recent.unshift(m);
+  }
+  await S.db.doc(DOC.stock).set({q:Object.fromEntries(S.stock)});
+}
+
+/* ---------- usage by purpose ---------- */
+async function openUsage(){
+  openModal(m=>{
+    m.innerHTML=`<div class="m-head"><h2>Usage by purpose</h2><button class="x" aria-label="Close">\u2715</button></div>
+      <div class="m-body"><p class="empty">Reading the history\u2026</p></div>
+      <div class="m-foot"><div class="grow"></div><button class="btn-quiet" id="cx">Close</button></div>`;
+    $(".x",m).onclick=closeAll;$("#cx",m).onclick=closeAll;
+  });
+  let rows=S.recent;
+  try{ if(S.db){const q=await S.db.collection("ledger").orderBy("seq","desc").limit(1000).get();
+    rows=q.docs.map(d=>({id:d.id,...d.data()}))} }catch{}
+  const outs=rows.filter(r=>r.kind==="withdraw");
+  const by=new Map();
+  outs.forEach(r=>{const k=r.reason||"Not recorded";
+    const e=by.get(k)||{times:0,units:0};e.times++;e.units+=Number(r.quantity)||0;by.set(k,e)});
+  const list=[...by.entries()].sort((a,b)=>b[1].units-a[1].units);
+  const total=list.reduce((a,x)=>a+x[1].units,0);
+  const body=$(".m-body",$("#modal"));if(!body)return;
+  if(!list.length){body.innerHTML='<p class="empty">Nothing has been taken out yet, so there is nothing to report.</p>';return}
+  body.innerHTML=`<table style="width:100%"><thead><tr>
+      <th>Purpose</th><th class="num">Times</th><th class="num">Units</th><th class="num">Share</th></tr></thead>
+    <tbody>${list.map(([k,v])=>`<tr style="cursor:default">
+      <td>${esc(k)}</td><td class="num">${num(v.times)}</td><td class="num">${num(v.units)}</td>
+      <td class="num">${total?Math.round(v.units/total*100):0}%</td></tr>`).join("")}
+    </tbody></table>
+    <p class="hint" style="margin-top:16px">${num(total)} ${plural(total,"item")} taken out across ${num(outs.length)} ${plural(outs.length,"entry","entries")}. Opening counts and stock added back are not counted here.</p>`;
+}
+
+/* ---------- export + labels ---------- */
+async function offer(filename,text,mime){
+  const blob=new Blob([text],{type:mime||"text/csv;charset=utf-8"});
+  try{const d=await use("downloads");
+    if(d&&d.save){await d.save({filename,data:blob});return true}}catch{}
+  try{const u=URL.createObjectURL(blob);const a=document.createElement("a");
+    a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),4000);return true}catch{}
+  return false;
+}
+async function doExport(){
+  const head=["Item name","Code","Category","Colour","Colour hex","Size","Shelf","Quantity"];
+  const lines=[head];
+  S.items.filter(i=>i.is_active!==false).forEach(i=>{
+    for(const[k,v]of S.stock){const p=pkey(k);if(p.sku!==i.sku||v<=0)continue;const b=binOf(p.bin);if(!b)continue;
+      lines.push([i.name,i.sku,catOf(i).name,i.color_name||"",i.color_hex||"",p.size||"",b.address,v])}
+  });
+  const csv=lines.map(r=>r.map(c=>{const s=String(c??"");return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(",")).join("\n");
+  const okd=await offer("nuq-admissions-stock.csv",csv);
+  toast(okd?"Exported. It opens straight in Excel, and imports back in.":"Couldn't save the file here.");
+}
+function openLabels(){
+  openModal(m=>{
+    m.innerHTML=`<div class="m-head"><h2>Shelf labels</h2><button class="x" aria-label="Close">✕</button></div>
+      <div class="m-body"><p style="font-family:var(--font-display);font-size:14px;line-height:1.6;color:var(--ink2);margin:0 0 18px">
+        Print these and tape one to each shelf and drawer front. The address is what everything in here is organised by.</p>
+      <div id="lb" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-height:300px;overflow-y:auto"></div></div>
+      <div class="m-foot"><div class="grow"></div><button class="btn-quiet" id="cx">Close</button>
+      <button class="btn-primary" id="pr">Print</button></div>`;
+    $(".x",m).onclick=closeAll;$("#cx",m).onclick=closeAll;
+    const L=$("#lb",m);
+    S.bins.slice().sort((a,b)=>a.address.localeCompare(b.address)).forEach(b=>{
+      const r=roomOf(b.id),u=byId(S.units,b.unit_id);
+      const d=el("div");d.style.cssText="border:1px solid var(--line);border-radius:7px;padding:12px 14px";
+      d.innerHTML=`<div class="mono" style="font-size:17px;letter-spacing:.03em">${esc(b.address)}</div>
+        <div style="font-family:var(--font-ui);font-size:11px;color:var(--ink2);margin-top:4px">${esc(r?r.name:"")} · ${esc(u?u.name:"")}</div>`;
+      L.append(d);
+    });
+    $("#pr",m).onclick=()=>{
+      const w=window.open("","_blank");
+      if(!w)return toast("Allow pop-ups to print the labels.");
+      const cells=S.bins.slice().sort((a,b)=>a.address.localeCompare(b.address)).map(b=>{
+        const r=roomOf(b.id),u=byId(S.units,b.unit_id);
+        return `<div class="l"><div class="a">${esc(b.address)}</div><div class="s">${esc(r?r.name:"")} · ${esc(u?u.name:"")} · ${b.kind==="drawer"?"drawer":"shelf"} ${b.row_index+1}</div></div>`}).join("");
+      w.document.write(`<!DOCTYPE html><title>NU-Q Admissions — shelf labels</title>
+        <style>@page{size:A4;margin:12mm}body{font-family:system-ui,sans-serif;margin:0}
+        .g{display:grid;grid-template-columns:repeat(2,1fr);gap:8mm}
+        .l{border:1px solid #D3D0D7;border-radius:3mm;padding:8mm 7mm;break-inside:avoid}
+        .a{font-family:ui-monospace,monospace;font-size:28pt;letter-spacing:.04em;color:#1A1A1A}
+        .s{font-size:9pt;color:#5C5862;margin-top:3mm}</style><div class="g">${cells}</div>`);
+      w.document.close();setTimeout(()=>w.print(),350);
+    };
+  });
+}
+
+/* ============================ 3D map ============================ */
+/* Orbit controller. Derives its angles from the camera every frame, so a
+   camera flight can move the camera directly without fighting it. */
+function makeOrbit(cam,dom,THREE){
+  const V=THREE.Vector3;
+  const o={target:new V(),enableDamping:true,dampingFactor:.07,enablePan:true,
+    minDistance:3.2,maxDistance:46,minPolarAngle:.18,maxPolarAngle:Math.PI/2.12};
+  let dth=0,dph=0,dz=0,mode=0,px=0,py=0;
+  const pan=new V(),off=new V(),mx=new V(),my=new V();
+  dom.style.cursor="grab";
+  dom.addEventListener("pointerdown",e=>{
+    mode=(e.button===0&&!e.shiftKey&&!e.ctrlKey)?1:2;px=e.clientX;py=e.clientY;
+    dom.style.cursor="grabbing";try{dom.setPointerCapture(e.pointerId)}catch{}
+  });
+  dom.addEventListener("pointermove",e=>{
+    if(!mode)return;
+    const dx=e.clientX-px,dy=e.clientY-py;px=e.clientX;py=e.clientY;
+    if(mode===1){dth-=dx*.0042;dph-=dy*.0042}
+    else if(o.enablePan){
+      const r=off.subVectors(cam.position,o.target).length()||1;
+      const k=2*r*Math.tan(cam.fov*Math.PI/360)/Math.max(1,dom.clientHeight);
+      mx.setFromMatrixColumn(cam.matrix,0);my.setFromMatrixColumn(cam.matrix,1);
+      pan.addScaledVector(mx,-dx*k).addScaledVector(my,dy*k);
+    }
+  });
+  const up=e=>{mode=0;dom.style.cursor="grab";try{dom.releasePointerCapture(e.pointerId)}catch{}};
+  dom.addEventListener("pointerup",up);dom.addEventListener("pointercancel",up);
+  dom.addEventListener("wheel",e=>{e.preventDefault();
+    dz+=Math.max(-.5,Math.min(.5,e.deltaY*.0012))},{passive:false});
+  dom.addEventListener("contextmenu",e=>e.preventDefault());
+  o.dragging=()=>mode!==0;
+  o.update=()=>{
+    const f=o.enableDamping?Math.min(1,o.dampingFactor*4.2):1;
+    const ath=dth*f,aph=dph*f,az=dz*f;
+    o.target.addScaledVector(pan,f);
+    if(o.enableDamping){const d=1-f;dth*=d;dph*=d;dz*=d;pan.multiplyScalar(d)}
+    else{dth=dph=dz=0;pan.set(0,0,0)}
+    off.subVectors(cam.position,o.target);
+    let r=off.length()||.001;
+    let th=Math.atan2(off.x,off.z);
+    let ph=Math.acos(Math.min(1,Math.max(-1,off.y/r)));
+    th+=ath;ph+=aph;r*=(1+az);
+    ph=Math.min(o.maxPolarAngle,Math.max(o.minPolarAngle,ph));
+    r=Math.min(o.maxDistance,Math.max(o.minDistance,r));
+    const sp=Math.sin(ph);
+    cam.position.set(o.target.x+r*sp*Math.sin(th),o.target.y+r*Math.cos(ph),o.target.z+r*sp*Math.cos(th));
+    cam.lookAt(o.target);
+  };
+  return o;
+}
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let G=null;        // the whole scene graph, built once
+let mapHost=null;
+
+function viewMap(m){
+  m.innerHTML=`<div id="map">
+    <div id="maptop">
+      <div id="mapsearch">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8E8A94" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></svg>
+        <input id="ms" type="search" placeholder="Find an item" autocomplete="off">
+      </div>
+      <div id="rooms">
+        <button data-r="all" aria-pressed="false">All</button>
+        <button data-r="PAN" aria-pressed="true">Pantry</button>
+        <button data-r="MST" aria-pressed="false">Main storage</button>
+      </div>
+      <div id="hits"></div>
+    </div>
+    <div id="maproom"></div>
+    <div id="binlabel"></div>
+    <div id="binpanel"></div>
+  </div>
+  <div id="mobilemap" class="page"><h1>Map</h1>
+    <p class="sub">The room map needs a bigger screen. On a phone, Items is faster anyway.</p>
+    <button class="btn-primary" id="toitems">Open Items</button></div>`;
+  const ti=$("#toitems");if(ti)ti.onclick=()=>go("items");
+  mapHost=$("#map");
+  if(!mapHost||window.innerWidth<=860)return;
+  $$("#rooms button").forEach(b=>b.onclick=()=>{
+    $$("#rooms button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+    window.flyToRoom&&window.flyToRoom(b.dataset.r);
+  });
+  $("#ms").addEventListener("input",e=>window.runMapSearch&&window.runMapSearch(e.target.value));
+  startScene().catch(()=>{mapHost.insertAdjacentHTML("beforeend",
+    '<div id="mapmsg">The room map couldn’t load here. Items has the same information as a list.</div>')});
+}
+
+async function startScene(){
+  const THREE=await import("./vendor/three.module.min.js");
+  const host=mapHost;if(!host||!document.body.contains(host))return;
+  const V=THREE.Vector3;
+
+  const scene=new THREE.Scene();
+  scene.background=new THREE.Color("#E8E7EA");
+  scene.fog=new THREE.Fog("#E8E7EA",42,92);
+  const cam=new THREE.PerspectiveCamera(40,host.clientWidth/host.clientHeight,.05,200);
+  cam.position.set(0,9,18);
+  const rend=new THREE.WebGLRenderer({antialias:true});
+  rend.setPixelRatio(Math.min(devicePixelRatio,2));
+  rend.setSize(host.clientWidth,host.clientHeight);
+  rend.shadowMap.enabled=true;rend.shadowMap.type=THREE.PCFSoftShadowMap;
+  rend.toneMapping=THREE.ACESFilmicToneMapping;rend.toneMappingExposure=1.05;
+  host.prepend(rend.domElement);
+  const ctr=makeOrbit(cam,rend.domElement,THREE);
+  ctr.minDistance=1.2;
+
+  /* light: bright soft key, gentle fill, dim cool bounce */
+  scene.add(new THREE.HemisphereLight("#FFFFFF","#B9B6BF",1.15));
+  const key=new THREE.DirectionalLight("#FFFFFF",1.75);
+  key.position.set(4,9,11);key.castShadow=true;
+  key.shadow.mapSize.set(2048,2048);key.shadow.radius=4;key.shadow.bias=-.0008;
+  const sc=key.shadow.camera;sc.left=-16;sc.right=16;sc.top=12;sc.bottom=-10;sc.near=1;sc.far=44;
+  scene.add(key);
+  const fill=new THREE.DirectionalLight("#FFFFFF",.55);fill.position.set(-8,3,8);scene.add(fill);
+  const back=new THREE.DirectionalLight("#FFFFFF",.55);back.position.set(-3,4,-10);scene.add(back);
+  const bounce=new THREE.DirectionalLight("#DDE3EC",.2);bounce.position.set(0,-4,2);scene.add(bounce);
+
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(120,120),
+    new THREE.MeshStandardMaterial({color:"#DEDCE0",roughness:.92,metalness:0}));
+  floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+
+  const BOX=new THREE.BoxGeometry(1,1,1);
+  const MAT={
+    body:new THREE.MeshStandardMaterial({color:"#FAFAFB",roughness:.55,metalness:.03}),
+    up:new THREE.MeshStandardMaterial({color:"#F0EFF2",roughness:.52,metalness:.03}),
+    gap:new THREE.MeshStandardMaterial({color:"#A9A5B0",roughness:.8}),
+    top:new THREE.MeshStandardMaterial({color:"#FFFFFF",roughness:.32,metalness:0}),
+    tray:new THREE.MeshStandardMaterial({color:"#ECEBEF",roughness:.85}),
+    key:new THREE.MeshStandardMaterial({color:"#2A2A30",roughness:.4,metalness:.5}),
+    wall:new THREE.MeshStandardMaterial({color:"#D6D4D9",roughness:.9}),
+  };
+  const mats=new Map();
+  const boxMat=h=>{if(!mats.has(h))mats.set(h,new THREE.MeshStandardMaterial({color:h,roughness:.48,metalness:.02}));return mats.get(h)};
+  const GREYM=new THREE.MeshStandardMaterial({color:"#D9D7DC",roughness:.7});
+  const mesh=(mat,sx,sy,sz,x,y,z,shadow=true)=>{
+    const o=new THREE.Mesh(BOX,mat);o.scale.set(sx,sy,sz);o.position.set(x,y,z);
+    if(shadow){o.castShadow=true;o.receiveShadow=true}return o};
+
+  /* printed labels, like the ones taped to the real cabinets */
+  function rr(x,X,Y,W,H,R){x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);
+    x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()}
+  function tex(c){const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t}
+  function tagTex(text,w=192,h=64){
+    const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");
+    rr(x,3,3,w-6,h-6,8);x.fillStyle="#FFFFFF";x.fill();x.lineWidth=3;x.strokeStyle="#C9C6CE";x.stroke();
+    x.fillStyle="#1A1A1A";x.font="500 30px 'IBM Plex Mono', ui-monospace, monospace";
+    x.textAlign="center";x.textBaseline="middle";x.fillText(text,w/2,h/2+2);return tex(c)}
+  function stickerTex(letter){
+    const c=document.createElement("canvas");c.width=256;c.height=112;const x=c.getContext("2d");
+    rr(x,3,3,250,106,6);x.fillStyle="#FFFFFF";x.fill();x.lineWidth=3;x.strokeStyle="#BDBAC2";x.stroke();
+    x.fillStyle="#1A1A1A";x.font="600 46px Poppins, system-ui, sans-serif";x.textBaseline="middle";
+    x.fillText("Storage",20,48);x.font="600 28px Poppins, system-ui, sans-serif";x.fillText(letter,214,88);return tex(c)}
+  const plane=(t,w,h)=>new THREE.Mesh(new THREE.PlaneGeometry(w,h),
+    new THREE.MeshBasicMaterial({map:t,transparent:true,toneMapped:false}));
+
+  const root=new THREE.Group();scene.add(root);
+  const bins=[];
+
+  /* countertops and end panels */
+  (S.islands||[]).forEach(is=>{
+    root.add(mesh(MAT.top,is.w,.045,is.d,is.x,is.h+.0225,is.z));
+    if(is.endX!=null)root.add(mesh(MAT.body,.04,is.h,is.endD||1.1,is.endX,is.h/2,is.endZ||0));
+  });
+
+  /* low wall between the two rooms */
+  {const pan=S.units.filter(u=>u.room==="PAN"),rest=S.units.filter(u=>u.room!=="PAN");
+   if(pan.length&&rest.length){
+     const a=Math.max(...pan.map(u=>u.pos_x+(u.width||2.4)/2)),b=Math.min(...rest.map(u=>u.pos_x-(u.width||2.4)/2));
+     const zs=S.units.map(u=>u.pos_z);
+     root.add(mesh(MAT.wall,.16,.72,Math.max(...zs)-Math.min(...zs)+6,(a+b)/2,.36,(Math.min(...zs)+Math.max(...zs))/2));
+   }}
+
+  function mkBin(b,u,g,mover,hit,contents,o){
+    const ol=new THREE.LineSegments(new THREE.EdgesGeometry(BOX),
+      new THREE.LineBasicMaterial({color:"#4E2A84",transparent:true,opacity:0}));
+    ol.scale.copy(hit.scale).multiplyScalar(1.006);ol.position.copy(hit.position);ol.visible=false;mover.add(ol);
+    return{id:b.id,bin:b,unit:u,group:g,mover,hit,ol,contents,base:mover.position.clone(),
+      hx:0,hv:0,ox:0,ov:0,dim:1,olT:0,...o};
+  }
+
+  S.units.forEach(u=>{
+    const g=new THREE.Group();g.position.set(u.pos_x,0,u.pos_z);g.rotation.y=u.rot_y||0;root.add(g);
+    const w=u.width||2.4,h=u.height||3,d=u.depth||1,N=Math.max(1,u.rows||1);
+    const my=S.bins.filter(b=>b.unit_id===u.id).sort((a,b)=>a.row_index-b.row_index);
+    if(u.kind==="drawer_cabinet"){
+      g.add(mesh(MAT.body,w,h,d,0,h/2,0));
+      g.add(mesh(MAT.gap,w-.02,.045,.01,0,.0225,d/2+.001,false));            // kick plate recess
+      const fh=(h-.06)/N;
+      my.forEach(b=>{
+        const r=b.row_index,y=.05+fh*((N-1-r)+.5);                          // drawer 1 is the top one
+        g.add(mesh(MAT.gap,w-.012,fh-.006,.004,0,y,d/2+.002,false));       // the shadow gap around it
+        const mover=new THREE.Group();mover.position.set(0,y,d/2);g.add(mover);
+        const fm=MAT.body.clone();fm.color.set("#FFFFFF");
+        const fw=w-.022,fhh=fh-.016;
+        const front=mesh(fm,fw,fhh,.03,0,0,.015);front.userData.binId=b.id;mover.add(front);
+        mover.add(mesh(MAT.gap,fw-.05,.008,.012,0,fhh/2-.016,.031,false)); // finger pull along the top
+        const td=d*.86,ty=-fh/2+.04;
+        mover.add(mesh(MAT.tray,w-.09,.012,td,0,ty,-td/2));
+        mover.add(mesh(MAT.tray,.012,fh*.5,td,-(w-.09)/2,ty+fh*.25,-td/2));
+        mover.add(mesh(MAT.tray,.012,fh*.5,td,(w-.09)/2,ty+fh*.25,-td/2));
+        mover.add(mesh(MAT.tray,w-.09,fh*.5,.012,0,ty+fh*.25,-td));
+        const tag=plane(tagTex(b.address),.13,.043);tag.position.set(-fw/2+.1,fhh/2-.05,.031);mover.add(tag);
+        if(r===0){
+          const st=plane(stickerTex(u.letter),.2,.0875);st.position.set(fw/2-.2,fhh/2-.065,.031);mover.add(st);
+          mover.add(mesh(MAT.key,.022,.022,.006,fw/2-.05,fhh/2-.04,.033,false));
+        }
+        const contents=new THREE.Group();contents.position.set(0,ty+.006,0);mover.add(contents);
+        bins.push(mkBin(b,u,g,mover,front,contents,
+          {kind:"drawer",dir:new V(0,0,1),hoverDist:.05,openDist:td*.9,w,d,fh,baseCol:"#FFFFFF"}));
+      });
+    }else{
+      [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sz])=>g.add(mesh(MAT.up,.07,h,.07,sx*(w/2-.05),h/2,sz*(d/2-.05))));
+      const sp=N>1?(h-.5)/(N-1):0;
+      my.forEach(b=>{
+        const y=.3+sp*b.row_index;
+        const mover=new THREE.Group();mover.position.set(0,y,0);g.add(mover);
+        const plate=mesh(MAT.body.clone(),w,.05,d,0,0,0);plate.userData.binId=b.id;mover.add(plate);
+        const np=b.address==="NOT-PLACED";
+        const tag=plane(tagTex(np?"NOT PLACED":b.address,np?320:192),np?.44:.26,.087);
+        tag.position.set(-w/2+(np?.3:.2),-.01,d/2+.004);mover.add(tag);
+        const contents=new THREE.Group();contents.position.set(0,.025,0);mover.add(contents);
+        bins.push(mkBin(b,u,g,mover,plate,contents,
+          {kind:"shelf",dir:new V(0,1,0),hoverDist:.04,openDist:0,w,d,baseCol:"#FAFAFB"}));
+      });
+    }
+    g.updateMatrixWorld(true);
+  });
+  bins.forEach(bb=>{
+    bb.home=new V();bb.mover.getWorldPosition(bb.home);
+    bb.normal=new V(0,0,1).applyQuaternion(bb.group.quaternion);
+  });
+
+  /* what is in each drawer or on each shelf */
+  function fillBin(bb){
+    bb.contents.clear();
+    const here=S.items.map(i=>({i,q:qtyAt(i.sku,bb.id)})).filter(x=>x.q>0).sort((a,b)=>b.q-a.q);
+    if(!here.length)return;
+    const total=here.reduce((a,x)=>a+x.q,0);
+    const count=Math.min(8,Math.max(here.length,Math.ceil(total/25)));
+    const flat=[];
+    here.forEach(x=>{const n=Math.max(1,Math.round(count*x.q/total));
+      for(let j=0;j<n&&flat.length<8;j++)flat.push(boxColor(catOf(x.i).color_hex))});
+    if(bb.kind==="drawer"){
+      const bw=.15,bh=Math.min(.13,bb.fh*.42),bd=.12,cols=4,usable=bb.w-.2;
+      flat.forEach((col,k)=>{
+        const row=Math.floor(k/cols),ci=k%cols,n=Math.min(cols,flat.length-row*cols);
+        const x=n===1?0:-usable/2+bw/2+(usable-bw)*(ci/(n-1));
+        const m=mesh(boxMat(col),bw,bh,bd,x,bh/2,-.2-row*.15);m.userData.col=col;bb.contents.add(m);
+      });
+    }else{
+      const bw=.24,bh=.22,bd=.3,span=Math.min(bb.w-.3,flat.length*.28);
+      flat.forEach((col,k)=>{
+        const x=flat.length===1?0:-span/2+(span/(flat.length-1))*k;
+        const m=mesh(boxMat(col),bw,bh,bd,x,bh/2,0);m.userData.col=col;bb.contents.add(m);
+      });
+    }
+  }
+  bins.forEach(fillBin);
+
+  /* room labels at floor level */
+  const tags=[];
+  S.locs.forEach(l=>{
+    const us=S.units.filter(u=>u.room===l.code);if(!us.length)return;
+    const cx=us.reduce((a,u)=>a+u.pos_x,0)/us.length;
+    const t=el("div","roomtag",l.name);$("#maproom").append(t);
+    tags.push({el:t,pos:new V(cx,.02,Math.max(...us.map(u=>u.pos_z+(u.depth||1)/2))+(l.code==="PAN"?1.4:2.2))});
+  });
+
+  /* search beams */
+  const beamGeo=new THREE.CylinderGeometry(.04,.04,1,10,1,true);
+  const beams=new THREE.Group();scene.add(beams);
+  let searchSet=null;
+  function setBeams(ids){
+    beams.clear();
+    ids.forEach(id=>{const bb=bins.find(x=>x.id===id);if(!bb)return;
+      const p=bb.home.clone().addScaledVector(bb.normal,bb.kind==="drawer"?.12:0);
+      const hh=bb.kind==="drawer"?2.6:4.6;
+      const mm=new THREE.Mesh(beamGeo,new THREE.MeshBasicMaterial({color:"#4E2A84",transparent:true,opacity:.18,depthWrite:false}));
+      mm.scale.set(1,hh,1);mm.position.set(p.x,hh/2,p.z);beams.add(mm)});
+  }
+  function recolor(){
+    bins.forEach(bb=>{const on=!searchSet||searchSet.has(bb.id);
+      bb.contents.children.forEach(m=>{m.material=on?boxMat(m.userData.col):GREYM})});
+  }
+
+  /* hover, click, and telling a click apart from a drag */
+  const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
+  let hover=null,openId=null,downAt=null;
+  const hitMeshes=bins.map(b=>b.hit);
+  rend.domElement.addEventListener("pointerdown",e=>{downAt=[e.clientX,e.clientY]});
+  rend.domElement.addEventListener("pointermove",e=>{
+    const r=rend.domElement.getBoundingClientRect();
+    ptr.x=((e.clientX-r.left)/r.width)*2-1;ptr.y=-((e.clientY-r.top)/r.height)*2+1;
+    ray.setFromCamera(ptr,cam);
+    const hit=ray.intersectObjects(hitMeshes,false)[0];
+    const id=hit?hit.object.userData.binId:null;
+    if(id!==hover){hover=id;if(!ctr.dragging())rend.domElement.style.cursor=id?"pointer":"grab";paintLabel()}
+  });
+  rend.domElement.addEventListener("pointerleave",()=>{hover=null;paintLabel()});
+  rend.domElement.addEventListener("click",e=>{
+    if(downAt&&Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>5)return;
+    if(hover)openBin(hover);else if(openId)hideBinPanel();
+  });
+
+  function binSummary(id){
+    const here=S.items.map(i=>({i,q:qtyAt(i.sku,id)})).filter(x=>x.q>0);
+    return{items:here.length,units:here.reduce((a,x)=>a+x.q,0),here};
+  }
+  const lab=$("#binlabel");
+  function paintLabel(){
+    if(!hover){lab.classList.remove("show");return}
+    const bb=bins.find(x=>x.id===hover);if(!bb)return;
+    const s=binSummary(hover);
+    const nm=bb.bin.address==="NOT-PLACED"?"Not placed yet":bb.bin.address;
+    lab.innerHTML=`<div class="a">${esc(nm)}</div>
+      <div class="m">${s.items?`${num(s.items)} ${plural(s.items,"item")} · ${num(s.units)} total`:"empty"}</div>`;
+    lab.classList.add("show");
+  }
+
+  /* camera flights */
+  let fly=null,room="PAN",viewShift=0,viewNow=0;
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  function flyTo(pos,tgt,ms){
+    if(RM){cam.position.copy(pos);ctr.target.copy(tgt);return}
+    fly={t0:performance.now(),ms,p0:cam.position.clone(),g0:ctr.target.clone(),p1:pos.clone(),t1:tgt.clone()};
+  }
+  function frameFor(code){
+    const us=code==="all"?S.units:S.units.filter(u=>u.room===code);if(!us.length)return null;
+    const xs=[],zs=[];
+    us.forEach(u=>{const w=u.width||2.4,d=u.depth||1;xs.push(u.pos_x-w/2,u.pos_x+w/2);zs.push(u.pos_z-d/2,u.pos_z+d/2)});
+    (S.islands||[]).filter(i=>code==="all"||i.room===code).forEach(i=>{xs.push(i.x-i.w/2,i.x+i.w/2);zs.push(i.z-i.d/2,i.z+i.d/2)});
+    const x0=Math.min(...xs),x1=Math.max(...xs),z0=Math.min(...zs),z1=Math.max(...zs);
+    const cx=(x0+x1)/2,cz=(z0+z1)/2,hmax=Math.max(...us.map(u=>u.height||3));
+    const reach=Math.max((x1-x0)*.78,(z1-z0)*1.5,hmax*1.6,3.2)+1.2;
+    const low=hmax<1.5;
+    return[new V(cx+(low?reach*.18:0),low?hmax*1.9+reach*.22:reach*.55+hmax*.3,cz+reach*(low?1.12:.95)),new V(cx,hmax*(low?.5:.4),cz)];
+  }
+  const FRAMES={all:frameFor("all"),PAN:frameFor("PAN"),MST:frameFor("MST")};
+  const start=FRAMES.PAN||FRAMES.all;
+  if(start){cam.position.copy(start[0]);ctr.target.copy(start[1])}
+  if(!FRAMES.PAN)room="all";
+  $$("#rooms button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.r===room)));
+  window.flyToRoom=r=>{room=r;const f=FRAMES[r]||FRAMES.all;if(f)flyTo(f[0],f[1],900)};
+
+  function openBin(id){
+    const bb=bins.find(x=>x.id===id);if(!bb)return;
+    openId=id;
+    if(bb.kind==="drawer"){
+      flyTo(bb.home.clone().addScaledVector(bb.normal,1.7).add(new V(0,1.75,0)),
+            bb.home.clone().addScaledVector(bb.normal,.2).add(new V(0,-.12,0)),750);
+    }else{
+      flyTo(bb.home.clone().addScaledVector(bb.normal,3.2).add(new V(0,1.0,0)),
+            bb.home.clone().add(new V(0,.1,0)),700);
+    }
+    const p=$("#binpanel");const s=binSummary(id);
+    const r=roomOf(id),u=bb.unit;
+    const where=bb.kind==="drawer"?`${esc(r?r.name:"")} · Storage ${esc(u.letter)} · ${["top","middle","bottom"][bb.bin.row_index]||""} drawer`
+      :`${esc(r?r.name:"")} · ${esc(u.name)}`;
+    p.innerHTML=`<div class="sheet-head"><h2>${esc(bb.bin.address==="NOT-PLACED"?"Not placed yet":bb.bin.address)}</h2>
+      <button class="x" aria-label="Close">✕</button></div>
+      <div class="sheet-body"><p style="color:var(--ink2);font-size:13px;margin:0 0 20px">${where}</p><div id="bl"></div></div>`;
+    $(".x",p).onclick=hideBinPanel;
+    const L=$("#bl",p);
+    if(!s.here.length)L.append(el("p","empty","Nothing in this one."));
+    s.here.sort((a,b)=>b.q-a.q).forEach(({i,q})=>{
+      const row=el("div","locrow");row.style.cursor="pointer";
+      const pz=placesOf(i.sku).find(p=>p.bin.id===id);
+      const szs=pz?Object.entries(pz.sizes).sort((a,b)=>SIZE_ORDER.indexOf(a[0])-SIZE_ORDER.indexOf(b[0])).map(([k,v])=>`${k} ${num(v)}`).join(" · "):"";
+      row.innerHTML=`<div class="ithumb sm">${photo(i,true,"")}</div>
+        <div class="ad" style="font-family:var(--font-text);font-size:13px">${esc(i.name)}
+        <small>${esc(szs||catOf(i).name)}</small></div><div class="ad" style="flex:0">${num(q)}</div>`;
+      if(S.writable){const b=el("button","btn-quiet","Take out");
+        b.onclick=e=>{e.stopPropagation();openFlow("withdraw",i,bb.bin.id)};row.append(b)}
+      row.onclick=()=>openItem(i);
+      L.append(row);
+    });
+    p.classList.add("show");
+    viewShift=Math.min(380,host.clientWidth*.9)/2;
+  }
+  window.openMapBin=openBin;
+  window.hideBinPanel=()=>{
+    const p=$("#binpanel");if(p)p.classList.remove("show");
+    viewShift=0;
+    if(openId){openId=null;const f=FRAMES[room]||FRAMES.all;if(f)flyTo(f[0],f[1],800)}
+  };
+
+  window.runMapSearch=qv=>{
+    const q=qv.trim().toLowerCase(),hits=$("#hits");
+    if(!q){searchSet=null;setBeams([]);hits.classList.remove("show");hits.innerHTML="";recolor();return}
+    const matches=S.items.filter(i=>i.is_active!==false&&
+      (i.name.toLowerCase().includes(q)||catOf(i).name.toLowerCase().includes(q)||String(i.color_name||"").toLowerCase().includes(q)));
+    const rows=[],set=new Set();
+    matches.forEach(i=>placesOf(i.sku).forEach(p=>{set.add(p.bin.id);rows.push({i,p})}));
+    searchSet=set.size?set:null;setBeams([...set]);recolor();
+    hits.innerHTML="";
+    if(!rows.length)hits.innerHTML=`<div style="padding:12px 13px;font-size:12px;color:var(--ink3)">Nothing in stock matches that.</div>`;
+    rows.sort((a,b)=>b.p.qty-a.p.qty).slice(0,8).forEach(({i,p})=>{
+      const b=el("button"),r=roomOf(p.bin.id);
+      b.innerHTML=`<span class="ad">${esc(p.bin.address==="NOT-PLACED"?"—":p.bin.address)}</span>
+        <span class="nm">${esc(i.name)}<br><span style="color:var(--ink3)">${esc(r?r.name:"")}</span></span>
+        <span class="qt">${num(p.qty)}</span>`;
+      b.onclick=()=>openBin(p.bin.id);hits.append(b);
+    });
+    hits.classList.add("show");
+  };
+
+  function lowSet(){const s=new Set();
+    S.items.forEach(i=>{if(stateOf(i)==="low")placesOf(i.sku).forEach(p=>s.add(p.bin.id))});return s}
+  let lows=lowSet();
+
+  /* loop */
+  const proj=new V();let last=performance.now();
+  function frame(now){
+    if(!document.body.contains(rend.domElement)){rend.dispose();G=null;return}
+    requestAnimationFrame(frame);
+    const dt=Math.min(.05,(now-last)/1000);last=now;
+    if(fly){const t=Math.min(1,(now-fly.t0)/fly.ms),k=ease(t);
+      cam.position.lerpVectors(fly.p0,fly.p1,k);ctr.target.lerpVectors(fly.g0,fly.t1,k);if(t>=1)fly=null}
+    for(const b of bins){
+      const isH=b.id===hover,isO=b.id===openId;
+      const hT=(isH||isO)?1:0,oT=isO?1:0;
+      if(RM){b.hx=hT;b.ox=oT}else{
+        /* small fixed steps keep the springs stable on slow frames */
+        const n=Math.max(1,Math.ceil(dt/.006)),h=dt/n;
+        for(let k=0;k<n;k++){
+          let a=(220*(hT-b.hx)-22*b.hv)/.6;b.hv+=a*h;b.hx+=b.hv*h;          // hover spring
+          a=(150*(oT-b.ox)-23*b.ov);b.ov+=a*h;b.ox+=b.ov*h;                 // drawer slide
+        }
+      }
+      b.mover.position.copy(b.base).addScaledVector(b.dir,b.hoverDist*b.hx+b.openDist*b.ox);
+      const low=lows.has(b.id);
+      const want=(isH||isO)?1:(low?.5:0);
+      b.olT+=(want-b.olT)*.18;b.ol.visible=b.olT>.02;
+      b.ol.material.opacity=b.olT*((isH||isO)?.95:.5);
+      b.ol.material.color.set((isH||isO)?"#4E2A84":"#B45309");
+      const miss=searchSet&&!searchSet.has(b.id);
+      const dw=(hover&&!isH&&!isO)?.62:(openId&&!isO?.82:(miss?.45:1));
+      b.dim+=(dw-b.dim)*.14;
+      const mt=b.hit.material;mt.opacity=b.dim;mt.transparent=b.dim<.999;
+      mt.color.set(miss?"#F2F1F4":((isH||isO)?"#FFFFFF":b.baseCol));
+    }
+    viewNow+=(viewShift-viewNow)*(RM?1:Math.min(1,dt*7));
+    if(Math.abs(viewNow)>.5)cam.setViewOffset(host.clientWidth,host.clientHeight,viewNow,0,host.clientWidth,host.clientHeight);
+    else if(cam.view&&cam.view.enabled)cam.clearViewOffset();
+    const r=rend.domElement.getBoundingClientRect();
+    if(hover){const bb=bins.find(x=>x.id===hover);
+      if(bb){proj.copy(bb.home).addScaledVector(bb.normal,bb.kind==="drawer"?.1:0).setY(bb.home.y+(bb.kind==="drawer"?.22:.42)).project(cam);
+        lab.style.left=((proj.x*.5+.5)*r.width)+"px";lab.style.top=((-proj.y*.5+.5)*r.height-10)+"px"}}
+    tags.forEach(t=>{proj.copy(t.pos).project(cam);
+      t.el.style.left=((proj.x*.5+.5)*r.width)+"px";
+      t.el.style.bottom=(r.height-(-proj.y*.5+.5)*r.height+4)+"px";
+      t.el.style.opacity=proj.z<1?"1":"0"});
+    ctr.update();rend.render(scene,cam);
+  }
+  requestAnimationFrame(frame);
+
+  const ro=new ResizeObserver(()=>{
+    if(!host.clientWidth)return;
+    cam.aspect=host.clientWidth/host.clientHeight;cam.updateProjectionMatrix();
+    rend.setSize(host.clientWidth,host.clientHeight);
+  });ro.observe(host);
+
+  G={rebuild:()=>{bins.forEach(fillBin);lows=lowSet();recolor()}};
+  if(S.pendingBin){const id=S.pendingBin;S.pendingBin=null;setTimeout(()=>openBin(id),450)}
+}
+
+function refreshScene(){try{G&&G.rebuild()}catch{}}
+window.refreshScene=refreshScene;
+
+/* ============================ go ============================ */
+go("overview");
+boot();
+</script>
+</body>
+</html>
